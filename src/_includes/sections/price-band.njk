@@ -1,0 +1,15 @@
+{# One-line "starts at" price for a service page. Expects `section`:
+   { id?, titleHtml, body, link: { label, href } }. Amounts come from pricing.json
+   in the page that builds `titleHtml`. Shares the pricing-line look. #}
+{% set s = section %}
+<section class="section section-sm section-ruled" id="{{ s.id or 'pricing' }}">
+  <div class="container">
+    <div class="pricing-line reveal">
+      <div class="pricing-line-copy">
+        <h2 class="pricing-line-title">{{ s.titleHtml | safe }}</h2>
+        <p class="pricing-line-body">{{ s.body }}</p>
+      </div>
+      <a class="ks-btn ks-btn-secondary ks-btn-lg" href="{{ s.link.href }}">{{ s.link.label }}</a>
+    </div>
+  </div>
+</section>

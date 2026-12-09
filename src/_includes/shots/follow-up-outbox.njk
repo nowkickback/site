@@ -1,5 +1,7 @@
-<div class="shot reveal fu-shot" role="img" aria-label="The Follow-Up Outreach Outbox. A queue of due estimates sits beside Rachel Byrne's touch, where the call is done and a drafted text with an AI-picked photo is ready to send.">
-  <div class="shot-frame">
+{#- Outreach Outbox on the web: the Follow-Up sidebar, the queue of due
+    estimates, Rachel Byrne's touch and the context rail. Sample data only. -#}
+<div class="shot reveal pf-shot" role="img" aria-label="The Follow-Up Outreach Outbox. A queue of due estimates sits beside Rachel Byrne's touch, where the call is done and a drafted text with an AI-picked photo is ready to send.">
+  <div class="shot-frame" aria-hidden="true">
     <div class="shot-topbar">
       <div class="shot-traffic">
         <span style="background:#E56767"></span>
@@ -9,116 +11,133 @@
       <div class="shot-url">platform.nowkickback.com/follow_up/outbox</div>
       <div></div>
     </div>
-    <div class="fu-ob" aria-hidden="true">
+    <div class="pf-app">
 
-      <div class="fu-ob-side">
-        <div class="fu-ob-brand"><span class="fu-ob-brand-mark"><i class="ph ph-chats"></i></span><span>Kickback <b>Follow-Up</b></span></div>
-        <div class="fu-ob-nav"><i class="ph ph-bell"></i>Notifications</div>
-        <div class="fu-ob-nav"><i class="ph ph-gauge"></i>Dashboard</div>
-        <div class="fu-ob-nav is-active"><i class="ph ph-tray-arrow-up"></i>Outreach Outbox<span class="fu-ob-count">5</span></div>
-        <div class="fu-ob-nav"><i class="ph ph-kanban"></i>Pipeline</div>
-        <div class="fu-ob-section">Manage</div>
-        <div class="fu-ob-nav"><i class="ph ph-images"></i>Media Library</div>
-        <div class="fu-ob-nav"><i class="ph ph-clock-countdown"></i>Cadences</div>
-        <div class="fu-ob-nav"><i class="ph ph-gear-six"></i>Settings</div>
-      </div>
+      <aside class="pf-side kb-glass">
+        <div class="pf-switcher">
+          <span class="pf-mark pf-mark-follow-up"><i class="ph-fill ph-chats"></i></span>
+          <span class="pf-who"><b>Follow-Up</b><span>Northline Home</span></span>
+          <i class="ph ph-caret-up-down"></i>
+        </div>
+        <div class="pf-search"><i class="ph ph-magnifying-glass"></i><span>Search estimates</span><span class="pf-kbd">⌘K</span></div>
+        <div class="pf-row"><i class="ph ph-bell"></i>Notifications</div>
+        <div class="pf-row"><i class="ph ph-gauge"></i>Dashboard</div>
+        <div class="pf-row is-current"><i class="ph-fill ph-tray-arrow-up"></i>Outreach Outbox<span class="pf-row-count is-hot">5</span></div>
+        <div class="pf-row"><i class="ph ph-kanban"></i>Pipeline</div>
+        <div class="pf-group">Manage</div>
+        <div class="pf-row"><i class="ph ph-images"></i>Media Library</div>
+        <div class="pf-row"><i class="ph ph-clock-countdown"></i>Cadences</div>
+        <div class="pf-row"><i class="ph ph-gear-six"></i>Settings</div>
+      </aside>
 
-      <div class="fu-ob-queue">
-        <div class="fu-ob-queue-head">
-          <span>Outreach Outbox</span>
-          <span class="fu-btn fu-btn-sm"><i class="ph ph-funnel"></i>Filters</span>
+      <div class="pf-main">
+        <div class="pf-toolbar">
+          <div class="pf-crumb kb-glass"><span class="pf-icon"><i class="ph ph-sidebar-simple"></i></span><span class="pf-crumb-app">Follow-Up</span><i class="ph ph-caret-right"></i><b>Outreach Outbox</b></div>
+          <span class="pf-spacer"></span>
+          <div class="pf-iconbar kb-glass"><span class="pf-icon"><i class="ph ph-funnel-simple"></i></span><span class="pf-icon"><i class="ph ph-arrow-counter-clockwise"></i></span></div>
         </div>
-        <div class="fu-ob-row">
-          <span class="fu-tile">MK<span class="fu-rec"></span></span>
-          <span class="fu-ob-row-main"><span class="fu-ob-name">Laura Mendez</span><span class="fu-mono fu-ob-num">4417</span></span>
-          <span class="fu-ob-row-end"><span class="fu-mono fu-ob-amt">$8,450.00</span><span class="fu-ob-when">Asked: today</span></span>
-        </div>
-        <div class="fu-ob-row is-selected">
-          <span class="fu-tile">MK<span class="fu-rec"></span></span>
-          <span class="fu-ob-row-main"><span class="fu-ob-name">Rachel Byrne <span class="fu-ob-step">2/4</span></span><span class="fu-mono fu-ob-num">4409</span></span>
-          <span class="fu-ob-row-end"><span class="fu-mono fu-ob-amt">$12,300.00</span><span class="fu-ob-when">8 days ago</span></span>
-        </div>
-        <div class="fu-ob-row">
-          <span class="fu-tile">MK</span>
-          <span class="fu-ob-row-main"><span class="fu-ob-name">Chris Hale</span><span class="fu-mono fu-ob-num">4371</span></span>
-          <span class="fu-ob-row-end"><span class="fu-mono fu-ob-amt">$22,140.00</span><span class="fu-ob-when">15 days ago</span></span>
-        </div>
-        <div class="fu-ob-row">
-          <span class="fu-tile">MK<span class="fu-rec"></span></span>
-          <span class="fu-ob-row-main"><span class="fu-ob-name">Tom Salas</span><span class="fu-mono fu-ob-num">4392</span></span>
-          <span class="fu-ob-row-end"><span class="fu-mono fu-ob-amt">$4,980.00</span><span class="fu-ob-when">Thinking · Day 6</span></span>
-        </div>
-        <div class="fu-ob-row">
-          <span class="fu-tile">MK</span>
-          <span class="fu-ob-row-main"><span class="fu-ob-name">Larry Boone</span><span class="fu-mono fu-ob-num">4318</span></span>
-          <span class="fu-ob-row-end"><span class="fu-mono fu-ob-amt">$6,720.00</span><span class="fu-ob-when">Nurture · Day 30</span></span>
-        </div>
-      </div>
 
-      <div class="fu-ob-panel">
-        <div class="fu-ob-hints">
-          <span><kbd>J</kbd> / <kbd>↑</kbd> prev · <kbd>K</kbd> / <kbd>↓</kbd> next</span>
-          <span><kbd>Enter</kbd> confirm</span>
-        </div>
-        <div class="fu-card fu-ob-lead">
-          <span class="fu-tile fu-tile-lg">MK</span>
-          <span class="fu-ob-lead-main"><span class="fu-ob-lead-name">Rachel Byrne</span><span class="fu-mono fu-ob-num">4409</span></span>
-          <span class="fu-ob-row-end"><span class="fu-mono fu-ob-lead-amt">$12,300.00</span><span class="fu-ob-quoted">quoted Oct 14</span></span>
-        </div>
-        <div class="fu-progress">
-          <span class="fu-progress-node is-done"><span class="fu-progress-dot">1</span>Call</span>
-          <span class="fu-progress-line"></span>
-          <span class="fu-progress-node is-active"><span class="fu-progress-dot">2</span>Text</span>
-          <span class="fu-progress-line"></span>
-          <span class="fu-progress-node"><span class="fu-progress-dot">3</span>Email</span>
-          <span class="fu-progress-line"></span>
-          <span class="fu-progress-node"><span class="fu-progress-dot">4</span>Done</span>
-        </div>
-        <div class="fu-card fu-step-done">
-          <span class="fu-step-icon"><i class="ph ph-check"></i></span>
-          <span class="fu-step-label">Call Rachel</span>
-          <span class="fu-step-reopen"><i class="ph ph-arrow-counter-clockwise"></i>Reopen</span>
-        </div>
-        <div class="fu-card fu-composer">
-          <div class="fu-composer-head">
-            <span class="fu-step-icon is-current"><i class="ph ph-chat-circle-text"></i></span>
-            <span class="fu-composer-title"><span class="fu-step-label">Send Text</span><span class="fu-composer-to">to <b class="fu-mono">555-0142</b></span></span>
-            <span class="fu-btn fu-btn-sm">Regenerate</span>
+        <div class="fu-ob">
+          <div class="fu-ob-queue">
+            <div class="fu-ob-queue-head">
+              <span>Outreach Outbox</span>
+              <span class="fu-btn fu-btn-sm"><i class="ph ph-funnel"></i>Filters</span>
+            </div>
+            <div class="fu-card fu-ob-list">
+              <div class="fu-ob-row">
+                <span class="fu-tile">MK<span class="fu-rec"></span></span>
+                <span class="fu-ob-row-main"><span class="fu-ob-name">Laura Mendez</span><span class="fu-ob-num">4417</span></span>
+                <span class="fu-ob-row-end"><span class="fu-ob-amt">$8,450.00</span><span class="fu-ob-when">Asked: today</span></span>
+              </div>
+              <div class="fu-ob-row is-selected">
+                <span class="fu-tile">MK<span class="fu-rec"></span></span>
+                <span class="fu-ob-row-main"><span class="fu-ob-name">Rachel Byrne <span class="fu-ob-step">2/4</span></span><span class="fu-ob-num">4409</span></span>
+                <span class="fu-ob-row-end"><span class="fu-ob-amt">$12,300.00</span><span class="fu-ob-when">8 days ago</span></span>
+              </div>
+              <div class="fu-ob-row">
+                <span class="fu-tile">MK</span>
+                <span class="fu-ob-row-main"><span class="fu-ob-name">Chris Hale</span><span class="fu-ob-num">4371</span></span>
+                <span class="fu-ob-row-end"><span class="fu-ob-amt">$22,140.00</span><span class="fu-ob-when">15 days ago</span></span>
+              </div>
+              <div class="fu-ob-row">
+                <span class="fu-tile">MK<span class="fu-rec"></span></span>
+                <span class="fu-ob-row-main"><span class="fu-ob-name">Tom Salas</span><span class="fu-ob-num">4392</span></span>
+                <span class="fu-ob-row-end"><span class="fu-ob-amt">$4,980.00</span><span class="fu-ob-when">Thinking · Day 6</span></span>
+              </div>
+              <div class="fu-ob-row">
+                <span class="fu-tile">MK</span>
+                <span class="fu-ob-row-main"><span class="fu-ob-name">Larry Boone</span><span class="fu-ob-num">4318</span></span>
+                <span class="fu-ob-row-end"><span class="fu-ob-amt">$6,720.00</span><span class="fu-ob-when">Nurture · Day 30</span></span>
+              </div>
+            </div>
           </div>
-          <p class="fu-composer-body">Hi Rachel, it's Mike from Northline. Did the kitchen quote land OK? I attached a few photos of a white shaker kitchen we finished last month, same finish as the Better option. Happy to answer anything.</p>
-          {% set fuMediaTitle = "Shaker kitchen, white" %}
-          {% set fuMediaType = "Photo set" %}
-          {% set fuMediaReason = "Same white shaker finish as the Better option on her quote." %}
-          {% include "shots/follow-up-media.njk" %}
-        </div>
-        <div class="fu-ob-actions">
-          <span class="fu-btn fu-btn-primary"><i class="ph ph-paper-plane-tilt"></i>Send the text <kbd>↵</kbd></span>
-          <span class="fu-btn fu-btn-ghost"><i class="ph ph-device-mobile"></i>Send via iPhone</span>
-          <span class="fu-btn fu-btn-ghost fu-hide-sm">Copy</span>
-          <span class="fu-btn fu-btn-ghost fu-hide-sm">Skip</span>
-        </div>
-      </div>
 
-      <div class="fu-ob-rail">
-        <dl class="fu-rail-dl">
-          <div><dt>Lead source</dt><dd>Website</dd></div>
-          <div><dt>Mobile</dt><dd class="fu-mono fu-link">555-0142</dd></div>
-          <div><dt>Address</dt><dd>48 Linden Ct, Glen Allen</dd></div>
-        </dl>
-        <div class="fu-rail-title">Estimate</div>
-        <dl class="fu-rail-dl">
-          <div><dt>Good</dt><dd class="fu-mono">$9,850.00</dd></div>
-          <div><dt>Better</dt><dd class="fu-mono">$12,300.00</dd></div>
-        </dl>
-        <div class="fu-rail-title">History</div>
-        <ul class="fu-rail-history">
-          <li><span class="fu-mono">Oct 15</span>Enrolled as New</li>
-          <li><span class="fu-mono">Oct 15</span>New → Active</li>
-          <li><span class="fu-mono">Oct 16</span>Touch 1 · Sent</li>
-          <li class="is-today"><span class="fu-mono">Today</span>Touch 2 · call, then text</li>
-        </ul>
-        <div class="fu-rail-title">Recording</div>
-        <p class="fu-rail-summary">Comparing two bids. Liked the white shaker look and asked whether the Better option includes new hardware.</p>
+          <div class="fu-ob-panel">
+            <div class="fu-ob-hints">
+              <span><kbd>J</kbd> / <kbd>↑</kbd> prev · <kbd>K</kbd> / <kbd>↓</kbd> next</span>
+              <span><kbd>Enter</kbd> confirm</span>
+            </div>
+            <div class="fu-card fu-ob-lead">
+              <span class="fu-tile fu-tile-lg">MK</span>
+              <span class="fu-ob-lead-main"><span class="fu-ob-lead-name">Rachel Byrne</span><span class="fu-ob-num">4409</span></span>
+              <span class="fu-ob-row-end"><span class="fu-ob-lead-amt">$12,300.00</span><span class="fu-ob-quoted">quoted Oct 14</span></span>
+            </div>
+            <div class="fu-progress">
+              <span class="fu-progress-node is-done"><span class="fu-progress-dot">1</span>Call</span>
+              <span class="fu-progress-line"></span>
+              <span class="fu-progress-node is-active"><span class="fu-progress-dot">2</span>Text</span>
+              <span class="fu-progress-line"></span>
+              <span class="fu-progress-node"><span class="fu-progress-dot">3</span>Email</span>
+              <span class="fu-progress-line"></span>
+              <span class="fu-progress-node"><span class="fu-progress-dot">4</span>Done</span>
+            </div>
+            <div class="fu-card fu-step-done">
+              <span class="fu-step-icon"><i class="ph ph-check"></i></span>
+              <span class="fu-step-label">Call Rachel</span>
+              <span class="fu-step-reopen"><i class="ph ph-arrow-counter-clockwise"></i>Reopen</span>
+            </div>
+            <div class="fu-card fu-composer">
+              <div class="fu-composer-head">
+                <span class="fu-step-icon is-current"><i class="ph ph-chat-circle-text"></i></span>
+                <span class="fu-composer-title"><span class="fu-step-label">Send Text</span><span class="fu-composer-to">to <b class="fu-num">555-0142</b></span></span>
+                <span class="fu-btn fu-btn-sm">Regenerate</span>
+              </div>
+              <p class="fu-composer-body">Hi Rachel, it's Mike from Northline. Did the kitchen quote land OK? I attached a few photos of a white shaker kitchen we finished last month, same finish as the Better option. Happy to answer anything.</p>
+              {% set fuMediaTitle = "Shaker kitchen, white" %}
+              {% set fuMediaType = "Photo set" %}
+              {% set fuMediaReason = "Same white shaker finish as the Better option on her quote." %}
+              {% include "shots/follow-up-media.njk" %}
+            </div>
+            <div class="fu-ob-actions">
+              <span class="fu-btn fu-btn-primary"><i class="ph ph-paper-plane-tilt"></i>Send the text <kbd>↵</kbd></span>
+              <span class="fu-btn fu-btn-ghost"><i class="ph ph-device-mobile"></i>Send via iPhone</span>
+              <span class="fu-btn fu-btn-ghost fu-hide-sm">Copy</span>
+              <span class="fu-btn fu-btn-ghost fu-hide-sm">Skip</span>
+            </div>
+          </div>
+
+          <div class="fu-card fu-ob-rail">
+            <dl class="fu-rail-dl">
+              <div><dt>Lead source</dt><dd>Website</dd></div>
+              <div><dt>Mobile</dt><dd class="fu-link">555-0142</dd></div>
+              <div><dt>Address</dt><dd>48 Linden Ct, Glen Allen</dd></div>
+            </dl>
+            <div class="fu-rail-title">Estimate</div>
+            <dl class="fu-rail-dl">
+              <div><dt>Good</dt><dd>$9,850.00</dd></div>
+              <div><dt>Better</dt><dd>$12,300.00</dd></div>
+            </dl>
+            <div class="fu-rail-title">History</div>
+            <ul class="fu-rail-history">
+              <li><span class="fu-rail-when">Oct 15</span>Enrolled as New</li>
+              <li><span class="fu-rail-when">Oct 15</span>New → Active</li>
+              <li><span class="fu-rail-when">Oct 16</span>Touch 1 · Sent</li>
+              <li class="is-today"><span class="fu-rail-when">Today</span>Touch 2 · call, then text</li>
+            </ul>
+            <div class="fu-rail-title">Recording</div>
+            <p class="fu-rail-summary">Comparing two bids. Liked the white shaker look and asked whether the Better option includes new hardware.</p>
+          </div>
+        </div>
       </div>
 
     </div>

@@ -1,16 +1,20 @@
 {% from "macros/ds.njk" import button %}
-{#- Links come from site.nav; the Apps menu lists productList. The Apps button is a
-    disclosure (aria-expanded + aria-controls); behavior lives in home.js initAppsMenu. -#}
+{#- Links come from site.nav. The Platform menu lists site.platformOverview, then
+    productList. It is a disclosure (aria-expanded + aria-controls); behavior lives
+    in home.js initAppsMenu. The bar itself is the glass navigation layer. -#}
+{%- set platformCurrent = productKey or activeNav == "platform" -%}
 <nav data-nav="1" class="kb-nav" aria-label="Primary">
-<div data-nav-inner="1" class="kb-nav-inner">
+<div data-nav-inner="1" class="kb-nav-inner kb-glass">
 <a href="/" class="kb-nav-brand"><img data-logo="1" src="/assets/wordmark-on-light.svg" alt="Kickback"></a>
 <div data-desk="1" data-nav-mid="1" class="kb-nav-mid">
 {%- for item in site.nav %}
-{%- if item.menu == "apps" %}
+{%- if item.menu == "platform" %}
 <div class="kb-nav-apps" data-apps-menu="1">
-<button type="button" class="kb-nav-apps-toggle" aria-expanded="false" aria-controls="apps-menu"{% if productKey %} aria-current="true"{% endif %}>{{ item.label }}<i class="ph ph-caret-down" aria-hidden="true"></i></button>
-<div class="kb-nav-apps-panel" id="apps-menu" hidden>
+<button type="button" class="kb-nav-apps-toggle" aria-expanded="false" aria-controls="platform-menu"{% if platformCurrent %} aria-current="true"{% endif %}>{{ item.label }}<i class="ph ph-caret-down" aria-hidden="true"></i></button>
+<div class="kb-nav-apps-panel kb-glass kb-glass--strong" id="platform-menu" hidden>
 <ul role="list">
+{%- set ov = site.platformOverview %}
+<li><a href="{{ ov.url }}" class="kb-nav-app"{% if activeNav == "platform" %} aria-current="page"{% endif %} style="--app-color:{{ ov.color }}"><span class="kb-nav-app-mark" aria-hidden="true"><i class="{{ ov.icon }}"></i></span><span class="kb-nav-app-copy"><span class="kb-nav-app-name">{{ ov.name }}</span><span class="kb-nav-app-tagline">{{ ov.tagline }}</span></span></a></li>
 {%- for app in productList %}
 <li><a href="{{ app.url }}" class="kb-nav-app"{% if productKey == app.slug %} aria-current="page"{% endif %} style="--app-color:{{ app.color }}"><span class="kb-nav-app-mark" aria-hidden="true"><i class="{{ app.icon }}"></i></span><span class="kb-nav-app-copy"><span class="kb-nav-app-name">{{ app.name }}</span><span class="kb-nav-app-tagline">{{ app.tagline }}</span></span></a></li>
 {%- endfor %}
@@ -18,7 +22,7 @@
 </div>
 </div>
 {%- else %}
-<a href="{{ item.href }}"{% if activeNav == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>
+<a href="{{ item.href }}" class="kb-nav-link"{% if activeNav == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>
 {%- endif %}
 {%- endfor %}
 </div>
@@ -26,16 +30,19 @@
 <a href="{{ site.signInUrl }}" class="kb-nav-signin">Sign In</a>
 {{ button("Book a Demo", site.demoUrl, "primary", "sm") }}
 </div>
-<button type="button" data-mobile-only="1" data-menu-toggle="1" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-sm);color:var(--fg-1);cursor:pointer;font-size:20px"><i class="ph ph-list" aria-hidden="true"></i></button>
+<button type="button" data-mobile-only="1" data-menu-toggle="1" class="kb-nav-menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><i class="ph ph-list" aria-hidden="true"></i></button>
 </div>
-<div id="mobile-menu" data-menu="1" class="kb-mobile-menu" hidden>
+<div id="mobile-menu" data-menu="1" class="kb-mobile-menu kb-glass kb-glass--strong" hidden>
 <div class="kb-mobile-menu-links">
 {%- for item in site.nav %}
-{%- if item.menu == "apps" %}
+{%- if item.menu == "platform" %}
 <span class="kb-mobile-menu-label">{{ item.label }}</span>
+{%- set ov = site.platformOverview %}
+<a href="{{ ov.url }}" data-menu-close="1" class="kb-mobile-menu-app"{% if activeNav == "platform" %} aria-current="page"{% endif %} style="--app-color:{{ ov.color }}"><span class="kb-nav-app-mark" aria-hidden="true"><i class="{{ ov.icon }}"></i></span>{{ ov.name }}</a>
 {%- for app in productList %}
 <a href="{{ app.url }}" data-menu-close="1" class="kb-mobile-menu-app"{% if productKey == app.slug %} aria-current="page"{% endif %} style="--app-color:{{ app.color }}"><span class="kb-nav-app-mark" aria-hidden="true"><i class="{{ app.icon }}"></i></span>{{ app.name }}</a>
 {%- endfor %}
+<span class="kb-mobile-menu-label">More</span>
 {%- else %}
 <a href="{{ item.href }}" data-menu-close="1"{% if activeNav == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>
 {%- endif %}

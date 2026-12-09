@@ -1,43 +1,16 @@
 /* ==========================================================================
    Kickback — Theme overrides
-   - Workshop is the default surface (warm stone) — already in tokens.css.
-   - Dark mode (Midnight palette) applies when the bootstrap script in <head>
-     sets data-theme="dark" on <html> from prefers-color-scheme.
-   - Vivid accent and Bold headline are baked in as the standard look.
+   - Light paper is the default surface — already in tokens.css.
+   - Dark mode applies when the bootstrap script in <head> sets
+     data-theme="dark" on <html> from prefers-color-scheme.
    ========================================================================== */
 
-/* ─────────────────────────────────────────────────────────────────────
-   ACCENT — Vivid (always on)
-   Red on icons, glow on the live card, louder eyebrows, lit CTA.
-   ───────────────────────────────────────────────────────────────────── */
-
-.step-icon,
-.feature-icon {
-  background: var(--accent-500);
-  color: #ffffff;
-}
-.ks-eyebrow {
-  color: var(--accent-600);
-  font-weight: 600;
-}
-.ks-btn-primary {
-  box-shadow: 0 6px 18px -6px rgba(var(--accent-rgb), 0.65);
-}
-.ks-btn-primary:hover {
-  box-shadow: 0 10px 24px -8px rgba(var(--accent-rgb), 0.7);
-}
-.tier-hi {
+.ks-btn-primary,
+.kb-btn--primary {
   box-shadow:
-    0 0 0 2px var(--accent-500),
-    0 16px 40px -16px rgba(var(--accent-rgb), 0.45),
-    var(--shadow-lg);
-}
-.step-num {
-  font-weight: 700;
-}
-.hero-headline em {
-  color: var(--accent-500);
-  text-shadow: 0 0 30px rgba(var(--accent-rgb), 0.25);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 8px 20px -8px rgba(var(--accent-rgb), 0.7);
 }
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -72,6 +45,25 @@ body[data-product="warehouse"] {
   --accent-600: var(--steel-600);
   --accent-700: var(--steel-700);
   --accent-rgb: 100, 114, 133;
+}
+/* Service pages: Build is ochre, Labs is dusk. */
+body[data-product="build"] {
+  --accent-50: var(--ochre-50);
+  --accent-200: var(--ochre-200);
+  --accent-300: var(--ochre-300);
+  --accent-500: var(--ochre-500);
+  --accent-600: var(--ochre-600);
+  --accent-700: var(--ochre-700);
+  --accent-rgb: 178, 120, 24;
+}
+body[data-product="labs"] {
+  --accent-50: var(--dusk-50);
+  --accent-200: var(--dusk-200);
+  --accent-300: var(--dusk-300);
+  --accent-500: var(--dusk-500);
+  --accent-600: var(--dusk-600);
+  --accent-700: var(--dusk-700);
+  --accent-rgb: 95, 103, 156;
 }
 
 /* Brand-derived tokens are computed where they're declared, so the :root
@@ -114,89 +106,65 @@ body[data-product] {
    ───────────────────────────────────────────────────────────────────── */
 
 :root[data-theme="dark"] {
-  --bg-page: #0f0c0b;
-  --bg-surface: #1a1614;
-  --bg-sunken: #2a2522;
-  --bg-raised: #1a1614;
-  --bg-hover: #2a2522;
-  --bg-active: #423c36;
-  --bg-muted: #1a1614;
-  --bg-brand-subtle: rgba(var(--accent-rgb), 0.14);
-  --bg-success-subtle: rgba(107, 142, 61, 0.14);
-  --bg-warning-subtle: rgba(201, 122, 60, 0.14);
-  --bg-danger-subtle: rgba(222, 68, 68, 0.14);
-  --bg-info-subtle: rgba(62, 122, 120, 0.14);
-  --bg-inverse: #fbfaf8;
-  --fg-1: #fbfaf8;
-  --fg-2: #d6d0c9;
-  --fg-3: #aba39a;
-  --fg-4: #7c746b;
+  --bg-page: #14110f;
+  --bg-surface: #1c1815;
+  --bg-sunken: #221d19;
+  --bg-alt-sunken: #110e0c;
+  --bg-raised: #241f1b;
+  --bg-hover: rgba(244, 241, 238, 0.06);
+  --bg-active: rgba(244, 241, 238, 0.10);
+  --bg-muted: #221d19;
+  --bg-brand: var(--accent-600);
+  --bg-brand-hover: var(--accent-500);
+  --bg-brand-active: var(--accent-700);
+  --bg-brand-subtle: rgba(var(--accent-rgb), 0.15);
+  --bg-success-subtle: rgba(138, 171, 76, 0.16);
+  --bg-warning-subtle: rgba(217, 164, 65, 0.16);
+  --bg-danger-subtle: rgba(239, 107, 107, 0.15);
+  --bg-info-subtle: rgba(132, 176, 192, 0.16);
+  --bg-inverse: #f4f1ee;
+  --fg-1: #f4f1ee;
+  --fg-2: #c7c0b8;
+  --fg-3: #ada59c;
+  --fg-4: #948c83;
   --fg-on-brand: #ffffff;
-  --fg-brand: var(--red-500);
-  --fg-success: #95b770;
-  --fg-warning: #e0a06a;
-  --fg-danger: #ef6f6f;
-  --fg-info: #6fa9a6;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-default: rgba(255, 255, 255, 0.16);
-  --border-strong: rgba(255, 255, 255, 0.24);
+  --fg-brand: #ef6b6b;
+  --fg-success: #abc474;
+  --fg-warning: #d9a441;
+  --fg-danger: #ef6b6b;
+  --fg-info: #b3d0d9;
+  --border-subtle: #2a2522;
+  --border-default: #3b3531;
+  --border-strong: #574f49;
   --border-brand: var(--accent-500);
   --border-focus: var(--accent-500);
-  --dotgrid-color: rgba(255, 255, 255, 0.07);
   --grain-opacity: 0;
-  --shadow-xs: 0 1px 0 0 rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.04);
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
-  --shadow-md: 0 2px 4px -1px rgba(0, 0, 0, 0.55), 0 1px 2px -1px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  --shadow-lg: 0 8px 16px -4px rgba(0, 0, 0, 0.65), 0 2px 4px -2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  --shadow-xl: 0 20px 40px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-xs: 0 0 0 1px var(--border-subtle);
+  --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 0 0 1px var(--border-subtle);
+  --shadow-md: 0 8px 20px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--border-subtle);
+  --shadow-lg: 0 16px 36px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--border-default);
+  --shadow-xl: 0 28px 56px -16px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--border-default);
+  --glass:        rgba(40, 35, 31, 0.55);
+  --glass-strong: rgba(36, 31, 28, 0.82);
+  --glass-rim:    rgba(255, 255, 255, 0.14);
+  --glass-edge:   rgba(0, 0, 0, 0.45);
+  --glass-lift:   0 14px 36px -12px rgba(0, 0, 0, 0.65);
+  --lens:         rgba(255, 255, 255, 0.12);
+  --warm-wash:    rgba(217, 164, 65, 0.06);
+  --kb-panel: #0b0908;
+  --kb-shot-chrome: #221d19;
+  --kb-dot: 124, 116, 107;
   color-scheme: dark;
-}
-:root[data-theme="dark"] body {
-  background: var(--bg-page);
-}
-:root[data-theme="dark"] .site-nav {
-  background: rgba(15, 12, 11, 0.7);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-:root[data-theme="dark"] .section-tinted {
-  background: #14110f;
-}
-:root[data-theme="dark"] .section-surface {
-  background: #1a1614;
-  border-top-color: rgba(255, 255, 255, 0.06);
-}
-:root[data-theme="dark"] .ks-btn-secondary {
-  background: rgba(255, 255, 255, 0.04);
-  color: #fbfaf8;
-  border-color: rgba(255, 255, 255, 0.16);
-}
-:root[data-theme="dark"] .ks-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.28);
 }
 :root[data-theme="dark"] kbd,
 :root[data-theme="dark"] .ks-kbd {
   background: rgba(255, 255, 255, 0.06);
-  color: #d6d0c9;
+  color: var(--fg-2);
   border-color: rgba(255, 255, 255, 0.18);
 }
-/* accent-600 is too dark on the midnight page; eyebrows follow the lighter dark-mode brand text. */
-:root[data-theme="dark"] .ks-eyebrow {
-  color: var(--fg-brand);
-}
-/* Swap the orange logo for the inverse mark in nav (footer is already inverse). */
-:root[data-theme="dark"] .nav-brand img,
+/* Swap to the inverse wordmark on dark. */
 :root[data-theme="dark"] .kb-nav-brand img {
   content: url("../assets/wordmark-on-dark.svg");
-}
-:root[data-theme="dark"] .cta-banner {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-/* Product-shot browser chrome: keep the frame a step darker than its body
-   (light mode gets the same hierarchy from --bg-muted in site.css). */
-:root[data-theme="dark"] .shot-topbar,
-:root[data-theme="dark"] .shot-sidebar {
-  background: #14110f;
 }
 :root[data-theme="dark"] .ks-avatar {
   background: var(--stone-700);

@@ -1,7 +1,7 @@
 {# Suppliers and services an app pulls from. Items are { name, logo? };
    names render as text until a logo file is supplied. #}
 {% set s = section %}
-<section class="section section-sm section-surface works-with" id="{{ s.id or 'works-with' }}">
+<section class="section section-sm works-with" id="{{ s.id or 'works-with' }}">
   <div class="container">
     <div class="works-with-inner reveal-group">
       <h2 class="works-with-title reveal">{{ s.title or 'Works With' }}</h2>

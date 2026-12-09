@@ -1,34 +1,34 @@
 {#- /pricing. Every amount comes from src/_data/pricing.json; the package
     builder script (partials/pricing-script.njk) reads the same numbers from
     the data attributes below. -#}
-<section id="pricing" class="section section-tinted">
+<section id="pricing" class="section">
   <div class="container">
     <div class="section-head reveal-group">
-      <div class="ks-eyebrow reveal">PRICING</div>
       <h1 class="ks-h1 reveal">One Platform Fee. Add the Apps You Need.</h1>
       <p class="ks-lede reveal">Every account runs on the Kickback platform: one login, your tools connected once, shared by every app. Add Costing, Follow-Up, Warehouse or any mix. Subscribe to all three and the platform fee is waived.</p>
     </div>
 
-    <div class="pricing-grid pricing-grid-builder reveal-group">
+    <div class="pricing-grid reveal-group">
 
       <div class="tier tier-hi reveal" id="builder"
         data-platform-monthly="{{ pricing.platform.monthly }}"
         data-platform-annual="{{ pricing.platform.annual }}"
         data-seat-cap="{{ pricing.seatCap }}">
-        <div class="tier-tag">BUILD YOUR PACKAGE</div>
-        <div class="tier-name">Kickback Platform</div>
+        <h2 class="tier-name">Kickback Platform</h2>
+        <p class="tier-desc">Build your package.</p>
 
         <fieldset class="builder-billing">
           <legend class="visually-hidden">Billing period</legend>
+          <span class="builder-billing-thumb" aria-hidden="true"></span>
           <label><input type="radio" name="billing" value="monthly" checked><span>Monthly</span></label>
-          <label><input type="radio" name="billing" value="annual"><span>Annual <em>2 Months Free</em></span></label>
+          <label><input type="radio" name="billing" value="annual"><span>Annual <em>2 months free</em></span></label>
         </fieldset>
 
-        <label class="builder-row is-locked is-on" style="--row-accent: var(--red-500)">
+        <label class="builder-row is-locked is-on" style="--row-accent: var(--mark-platform)">
           <input type="checkbox" checked disabled aria-label="Kickback Platform (required)">
-          <span class="builder-mark" style="background: var(--red-500)"><i class="ph-fill ph-database" aria-hidden="true"></i></span>
+          <span class="builder-mark" style="background: var(--mark-platform)"><i class="ph-fill ph-database" aria-hidden="true"></i></span>
           <span class="builder-copy">
-            <span class="builder-name">Platform <span class="ks-badge">REQUIRED</span></span>
+            <span class="builder-name">Platform <span class="ks-badge">Required</span></span>
             <p class="builder-desc">One login for your team, roles for each app, the Audit Log, and your CRM and supplier accounts connected once. {{ pricing.platform.waiver }}.</p>
           </span>
           <span class="builder-price" id="platform-price">{{ pricing.platform.monthly | usd }}/mo</span>
@@ -82,8 +82,8 @@
       </div>
 
       <div class="tier reveal" id="custom">
-        <div class="tier-tag">FRANCHISES AND MULTI-LOCATION</div>
-        <div class="tier-name">Custom</div>
+        <h2 class="tier-name">Custom</h2>
+        <p class="tier-desc">For franchises and multi-location teams.</p>
         <div class="tier-price-row">
           <span class="tier-price tier-price-text">Let&rsquo;s Talk</span>
         </div>
@@ -99,10 +99,9 @@
   </div>
 </section>
 
-<section id="price-list" class="section section-surface">
+<section id="price-list" class="section section-ruled">
   <div class="container">
     <div class="section-head reveal-group">
-      <div class="ks-eyebrow reveal">PRICE LIST</div>
       <h2 class="ks-h1 reveal">Every Price in One Table</h2>
       <p class="ks-lede reveal">Annual plans cost ten times the monthly price, so you get two months free.</p>
     </div>
@@ -119,7 +118,7 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row"><span class="price-list-mark" style="background: var(--red-500)"><i class="ph-fill ph-database" aria-hidden="true"></i></span>{{ pricing.platform.name }}</th>
+            <th scope="row"><span class="price-list-mark" style="background: var(--mark-platform)"><i class="ph-fill ph-database" aria-hidden="true"></i></span>{{ pricing.platform.name }}</th>
             <td data-label="Monthly">{{ pricing.platform.monthly | usd }}</td>
             <td data-label="Annual">{{ pricing.platform.annual | usd }}</td>
             <td data-label="Included" colspan="2">{{ pricing.platform.waiver }}</td>
@@ -142,6 +141,29 @@
         <li>Owners take a seat in Costing and Follow-Up.</li>
         <li>You can buy up to {{ pricing.seatCap }} seats per app. Beyond that, <a href="{{ site.salesUrl }}">talk to sales</a>.</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section id="beyond-apps" class="section section-ruled">
+  <div class="container">
+    <div class="section-head reveal-group">
+      <h2 class="ks-h1 reveal">Need More Than the Apps?</h2>
+    </div>
+    <div class="more-grid reveal-group">
+      {% for offer in [
+        { data: pricing.build, mark: "var(--mark-build)", icon: "ph-fill ph-puzzle-piece" },
+        { data: pricing.labs, mark: "var(--mark-labs)", icon: "ph-fill ph-flask" }
+      ] %}
+      <div class="more-card reveal" style="--mark: {{ offer.mark }}">
+        <span class="more-mark" aria-hidden="true"><i class="{{ offer.icon }}"></i></span>
+        <h3 class="more-name">{{ offer.data.name }}</h3>
+        <p class="more-summary">{{ offer.data.summary }}</p>
+        <p class="more-from">Starts at {{ offer.data.from | usd }}</p>
+        <p class="more-terms">{{ offer.data.terms }}</p>
+        <a class="more-link" href="{{ offer.data.url }}">About {{ offer.data.name }} <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      {% endfor %}
     </div>
   </div>
 </section>

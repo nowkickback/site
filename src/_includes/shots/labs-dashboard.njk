@@ -1,0 +1,112 @@
+{#- An owner dashboard built by Labs, drawn in the platform's glass app style.
+    Sold revenue is the sum of the weekly bars (the last week is still
+    running). Sample data only. -#}
+{%- set lbWeeks = [
+  { label: "Oct 5", v: 34.2 }, { label: "Oct 12", v: 41.8 }, { label: "Oct 19", v: 38.5 },
+  { label: "Oct 26", v: 46.1 }, { label: "Nov 2", v: 39.7 }, { label: "Nov 9", v: 52.4 },
+  { label: "Nov 16", v: 44.9 }, { label: "Nov 23", v: 31.6 }, { label: "Nov 30", v: 48.3 },
+  { label: "Dec 7", v: 35.3 }
+] -%}
+<div class="shot reveal pf-shot lb-shot lb-dash" aria-hidden="true">
+  <div class="shot-frame">
+    <div class="shot-topbar">
+      <div class="shot-traffic">
+        <span style="background:#E56767"></span>
+        <span style="background:#E8B94B"></span>
+        <span style="background:#6CC078"></span>
+      </div>
+      <div></div>
+      <div></div>
+    </div>
+    <div class="pf-app">
+
+      <aside class="pf-side kb-glass">
+        <div class="pf-switcher">
+          <span class="pf-mark pf-mark-labs"><i class="ph-fill ph-chart-bar"></i></span>
+          <span class="pf-who"><b>Owner Portal</b><span>Northline Painting</span></span>
+          <i class="ph ph-caret-up-down"></i>
+        </div>
+        <div class="pf-row is-current"><i class="ph-fill ph-squares-four"></i>Dashboard</div>
+        <div class="pf-row"><i class="ph ph-user-plus"></i>Leads</div>
+        <div class="pf-row"><i class="ph ph-bank"></i>Cash &amp; Financials</div>
+        <div class="pf-row"><i class="ph ph-users-three"></i>Estimators</div>
+        <div class="pf-row"><i class="ph ph-plugs-connected"></i>Connections</div>
+      </aside>
+
+      <div class="pf-main">
+        <div class="pf-toolbar">
+          <div class="pf-crumb kb-glass"><span class="pf-icon"><i class="ph ph-sidebar-simple"></i></span><b>Dashboard</b></div>
+          <span class="pf-spacer"></span>
+          <div class="pf-seg kb-glass lb-period"><span>This week</span><span>This month</span><span class="is-on">This quarter</span></div>
+        </div>
+
+        <div class="lb-stats">
+          <div class="pf-card lb-stat">
+            <div class="lb-stat-label"><i class="ph ph-currency-dollar"></i>Sold revenue</div>
+            <div class="lb-stat-value">$412,800</div>
+          </div>
+          <div class="pf-card lb-stat">
+            <div class="lb-stat-label"><i class="ph ph-user-plus"></i>Leads</div>
+            <div class="lb-stat-value">186</div>
+          </div>
+          <div class="pf-card lb-stat">
+            <div class="lb-stat-label"><i class="ph ph-calendar-check"></i>Set rate</div>
+            <div class="lb-stat-value">41%</div>
+          </div>
+          <div class="pf-card lb-stat">
+            <div class="lb-stat-label"><i class="ph ph-chart-pie-slice"></i>Job GM</div>
+            <div class="lb-stat-value">47.2%</div>
+            <div class="lb-meter"><span style="width:78.7%"></span><i style="left:75%"></i></div>
+            <div class="lb-stat-sub"><i class="ph ph-trend-up"></i>vs 45% target</div>
+          </div>
+        </div>
+
+        <div class="pf-card lb-chart">
+          <div class="lb-chart-head">
+            <span class="lb-chart-title">Sold revenue by week</span>
+            <span class="lb-chart-key">This week so far</span>
+          </div>
+          <svg class="lb-bars" width="100%" height="190" aria-hidden="true">
+            <g class="lb-grid">
+              <line x1="10%" x2="100%" y1="10" y2="10"/>
+              <line x1="10%" x2="100%" y1="62" y2="62"/>
+              <line x1="10%" x2="100%" y1="114" y2="114"/>
+              <line x1="10%" x2="100%" y1="166" y2="166"/>
+            </g>
+            <g class="lb-ax">
+              <text x="0" y="14">$60k</text>
+              <text x="0" y="66">$40k</text>
+              <text x="0" y="118">$20k</text>
+              <text x="0" y="170">$0</text>
+            </g>
+            {%- for w in lbWeeks %}
+            {%- set h = (w.v / 60 * 156) | round(1) %}
+            <rect class="lb-bar{% if loop.last %} lb-bar-now{% endif %}" x="{{ 12 + 9 * loop.index0 }}%" y="{{ (166 - h) | round(1) }}" width="5%" height="{{ h }}" rx="4"/>
+            {%- endfor %}
+            <g class="lb-ax" text-anchor="middle">
+              {%- for w in lbWeeks %}{% if loop.index0 % 2 == 1 %}
+              <text class="{{ 'lb-ax-now' if loop.last }}" x="{{ 14.5 + 9 * loop.index0 }}%" y="186">{{ w.label }}</text>
+              {%- endif %}{% endfor %}
+            </g>
+            <svg class="lb-tag" x="59.5%" y="6" overflow="visible">
+              <rect x="-25" y="0" width="50" height="19" rx="9.5"/>
+              <text x="0" y="13.5" text-anchor="middle">$52.4k</text>
+            </svg>
+          </svg>
+        </div>
+
+        <div class="pf-card lb-conns">
+          <span class="lb-conns-title">Connections</span>
+          <div class="lb-chips">
+            <span class="lb-chip">Accounting <span>· healthy</span></span>
+            <span class="lb-chip">Bank feeds <span>· healthy</span></span>
+            <span class="lb-chip">CRM <span>· healthy</span></span>
+            <span class="lb-chip is-syncing">Call recordings <span>· syncing</span></span>
+            <span class="lb-chip">Email <span>· healthy</span></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

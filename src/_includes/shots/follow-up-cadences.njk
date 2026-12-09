@@ -1,14 +1,16 @@
+{#- Cadence editor, redrawn from follow_up/cadences, with the statuses an
+    estimate moves through below it. Sample data only. -#}
 {% set fuSteps = [
   { day: 1, hint: "Thanks for having us out. Here's your quote and what happens next.", call: true, text: true, email: false },
   { day: 3, hint: "Quick check-in: any questions on the quote we left you?", call: true, text: false, email: true },
   { day: 7, hint: "We can still hold your spot on the schedule this month.", call: true, text: true, email: true },
   { day: 14, hint: "Final standard touch. Recap, answers, and a gentle deadline.", call: true, text: true, email: true }
 ] %}
-<div class="fu-cad" role="img" aria-label="The Standard Follow-Up Sequence cadence: four touches over 14 days, on day 1, 3, 7 and 14, each with its call, text and email channels. Below it, the statuses an estimate moves through: New, Active, Date Given or Thinking, Nurture, then Won or Lost.">
+<div class="pf-shot fu-cad" role="img" aria-label="The Standard Follow-Up Sequence cadence: four touches over 14 days, on day 1, 3, 7 and 14, each with its call, text and email channels. Below it, the statuses an estimate moves through: New, Active, Date Given or Thinking, Nurture, then Won or Lost.">
   <div class="fu-card fu-cad-card" aria-hidden="true">
     <div class="fu-cad-head">
       <span class="fu-cad-title">Standard Follow-Up Sequence</span>
-      <span class="fu-mono fu-cad-meta">4 touches · 14 days</span>
+      <span class="fu-cad-meta">4 touches · 14 days</span>
     </div>
     <dl class="fu-cad-dl">
       <div><dt>Enters</dt><dd><b>Active</b> estimates with no date from the customer. Call first, then the drafted text and email.</dd></div>
@@ -16,14 +18,14 @@
     </dl>
     <div class="fu-cad-line">
       {% for s in fuSteps %}
-      <span class="fu-cad-node" style="left: {{ ((s.day - 1) / 13 * 100) | round(2) }}%"><span>{{ loop.index }}</span><em class="fu-mono">Day {{ s.day }}</em></span>
+      <span class="fu-cad-node" style="left: {{ ((s.day - 1) / 13 * 100) | round(2) }}%"><span>{{ loop.index }}</span><em>Day {{ s.day }}</em></span>
       {% endfor %}
     </div>
     <div class="fu-cad-rows">
       {% for s in fuSteps %}
       <div class="fu-cad-row">
         <span class="fu-cad-num">{{ loop.index }}</span>
-        <span class="fu-mono fu-cad-day"><span>Day</span><b>{{ s.day }}</b></span>
+        <span class="fu-cad-day">Day {{ s.day }}</span>
         <span class="fu-cad-hint">{{ s.hint }}</span>
         <span class="fu-cad-pills">
           <span class="fu-pill{% if s.call %} is-on{% endif %}">Call</span>

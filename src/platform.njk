@@ -10,15 +10,14 @@ themeColor: "#DE4444"
 screenLabel: "Platform page"
 ---
 {#- Platform page. Copy lives in src/_data/platform.json; split sections
-    alternate sides and backgrounds the same way product capabilities do. -#}
+    alternate sides the same way product capabilities do, each above a hairline. -#}
 {% set hero = platform.hero | merge({ ctas: [
   { label: "Book a Demo", href: site.demoUrl, style: "primary" },
   { label: platform.hero.secondaryCta.label, href: platform.hero.secondaryCta.href, style: "secondary" }
 ] }) %}
 {% include "sections/hero.njk" %}
 
-{#- The features grid comes first and is tinted, so splits start on the plain
-    surface at loop.index0 1 and alternate from there. -#}
+{#- The features grid comes first, so splits start at loop.index0 1. -#}
 {% for s in platform.sections %}
   {% if s.type == "features" %}
     {% set section = s %}
@@ -27,7 +26,7 @@ screenLabel: "Platform page"
     {% set odd = loop.index0 % 2 == 1 %}
     {% set section = s | merge({
       reversed: not odd,
-      surface: "section-surface" if odd else "section-tinted section-ruled"
+      surface: "section-ruled"
     }) %}
     {% if s.appStoreCta %}
       {% set section = section | merge({ cta: { label: s.appStoreCta, href: site.appStoreUrl } }) %}

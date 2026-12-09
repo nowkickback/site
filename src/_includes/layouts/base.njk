@@ -4,7 +4,8 @@
 <head>
   {% include "partials/head.njk" %}
 </head>
-<body{% if p and p.dataProduct %} data-product="{{ p.dataProduct }}"{% endif %}{% if screenLabel %} data-screen-label="{{ screenLabel }}"{% elif p and p.screenLabel %} data-screen-label="{{ p.screenLabel }}"{% endif %} style="font-family:var(--font-sans);color:var(--fg-1);background:var(--bg-page)">
+{%- set dp = dataProduct or (p and p.dataProduct) %}
+<body{% if dp %} data-product="{{ dp }}"{% endif %}{% if screenLabel %} data-screen-label="{{ screenLabel }}"{% elif p and p.screenLabel %} data-screen-label="{{ p.screenLabel }}"{% endif %}>
   <a class="kb-skip" href="#main">Skip to content</a>
   {% include "partials/nav.njk" %}
   <main id="main">

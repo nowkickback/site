@@ -5,7 +5,7 @@
   "tagline": "Quotes that close themselves.",
   "lineup": "Every unsold estimate gets a follow-up cadence. Drafts are written overnight in your voice and go out when you approve them.",
   "themeColor": "#41778D",
-  "color": "var(--tide-500)",
+  "color": "var(--mark-follow-up)",
   "icon": "ph-fill ph-chats",
   "url": "/follow-up/",
   "order": 2,
@@ -37,7 +37,6 @@
     {
       "type": "steps",
       "id": "how",
-      "eyebrow": "HOW FOLLOW-UP WORKS",
       "title": "Your Follow-Up List, Written Every Morning",
       "titleClass": "ks-display",
       "lede": "Connect your CRM, Gmail and Siro once. After that, the only screen your reps need is the Outbox.",
@@ -68,7 +67,6 @@
       "items": [
         {
           "id": "cadences",
-          "eyebrow": "CADENCES",
           "title": "Estimates Enroll Themselves",
           "body": "You choose when an estimate enrolls: when it's created, when the visit is scheduled, or after the visit. From there its cadence decides when to reach out and whether to call, text or email. Owners can change the days and channels of each cadence.",
           "bullets": [
@@ -81,7 +79,6 @@
         },
         {
           "id": "drafts",
-          "eyebrow": "OVERNIGHT DRAFTS",
           "title": "Drafts Written Overnight in Your Voice",
           "body": "Each draft is written in first person from the rep who owns the estimate and mentions a real detail from the quote. Texts stay under 320 characters, emails run 60 to 150 words, and the drafter is told never to make up a price, discount or deadline.",
           "bullets": [
@@ -93,7 +90,6 @@
         },
         {
           "id": "outbox",
-          "eyebrow": "APPROVE AND SEND",
           "title": "The Outbox",
           "body": "Each rep works one queue of today's touches, with dates the customer asked for first, then due date, then the biggest quotes. Call, text, email, log it, next lead. Nothing reaches a customer until the rep sends it.",
           "bullets": [
@@ -106,7 +102,6 @@
         },
         {
           "id": "pipeline",
-          "eyebrow": "PIPELINE AND DIGESTS",
           "title": "Pipeline and Digests",
           "body": "The Pipeline lists every enrolled estimate with its rep, amount, status and whether the sales call was recorded. Filter by status, rep or recording. Reps see their own estimates and owners see them all.",
           "bullets": [
@@ -121,7 +116,6 @@
     {
       "type": "automation",
       "id": "automation",
-      "eyebrow": "WHAT RUNS ON ITS OWN",
       "title": "Automatic vs. You Confirm",
       "lede": "Kickback keeps the list and writes the drafts. Nothing goes to a customer until a rep sends it.",
       "automatic": {
@@ -151,7 +145,6 @@
     {
       "type": "other-apps",
       "id": "other-apps",
-      "eyebrow": "ONE PLATFORM",
       "title": "Works With Your Other Apps",
       "lede": "Every Kickback app reads from the same CRM connection, so adding one means no new setup.",
       "items": [
@@ -168,7 +161,6 @@
     {
       "type": "faq",
       "id": "faq",
-      "eyebrow": "FAQ",
       "title": "Questions About Follow-Up",
       "items": [
         {
@@ -210,7 +202,6 @@
     {
       "type": "cta",
       "id": "demo",
-      "kicker": "FOLLOW-UP",
       "title": "Follow Up on Every Quote",
       "body": "Book a demo and we'll walk you through the Outbox. Kickback sets up your account."
     }

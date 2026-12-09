@@ -1,7 +1,7 @@
 {# Works With Your Other Apps: cross-links to the other product pages.
    Items are { slug, body }; name, icon, color and URL come from that product's data. #}
 {% set s = section %}
-<section class="section section-surface" id="{{ s.id or 'other-apps' }}">
+<section class="section" id="{{ s.id or 'other-apps' }}">
   <div class="container">
     {% set reveal = true %}
     {% include "partials/section-head.njk" %}

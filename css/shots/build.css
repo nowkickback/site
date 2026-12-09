@@ -1,0 +1,207 @@
+/* Build mockup: the App Launcher (Kb::AppLauncherComponent) open over a
+   blurred, faint block page, with installed blocks beside the apps. The
+   shell is the shared pf-* chrome in platform.css. The shot re-points the
+   brand tokens at Build's ochre so it reads the same on any page.
+   Everything here is prefixed bd-. */
+
+.bd-launch {
+  --accent-rgb: 178, 120, 24;
+  --fg-brand: var(--ochre-600);
+  --bg-brand: var(--ochre-600);
+  --bg-brand-subtle: var(--ochre-50);
+  --border-brand: var(--ochre-500);
+}
+:root[data-theme="dark"] .bd-launch {
+  --fg-brand: var(--ochre-300);
+  --bg-brand-subtle: rgba(178, 120, 24, 0.16);
+}
+
+/* The page and the launcher share one grid cell, so the shot is as tall as
+   the taller of the two. */
+.bd-stage {
+  display: grid;
+}
+.bd-stage > * {
+  grid-area: 1 / 1;
+}
+
+/* The app behind: real chrome, skeleton content, blurred under a scrim. */
+.bd-bg {
+  min-height: 470px;
+  filter: blur(2px);
+}
+.bd-bar {
+  display: block;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--fg-1) 12%, transparent);
+}
+.bd-bg .pf-row .bd-bar {
+  flex: 0 1 auto;
+}
+.bd-bg-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.bd-bg-stat {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+.bd-bg-stat .bd-bar + .bd-bar {
+  height: 16px;
+  border-radius: var(--radius-xs);
+}
+.bd-bg-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+}
+.bd-bg-row + .bd-bg-row {
+  border-top: 1px solid var(--border-subtle);
+}
+.bd-bg-row .pf-badge {
+  width: 64px;
+  margin-left: auto;
+}
+.bd-scrim {
+  background: rgba(26, 22, 20, 0.12);
+}
+:root[data-theme="dark"] .bd-scrim {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* The launcher: one strong-glass panel; the markup adds .kb-glass. */
+.bd-launcher {
+  align-self: start;
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100% - 28px));
+  margin: 62px 14px 14px 22px;
+  padding: 10px;
+  border-radius: var(--radius-xl);
+  color: var(--fg-1);
+}
+.bd-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-hover);
+  color: var(--fg-4);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.bd-search > i {
+  font-size: 15px;
+  color: var(--fg-3);
+}
+.bd-search > span:first-of-type {
+  flex: 1;
+}
+.bd-label {
+  margin: 12px 6px 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fg-3);
+}
+.bd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+.bd-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 10px 4px 9px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--fg-2);
+  text-align: center;
+  text-wrap: balance;
+}
+.bd-app.is-current {
+  background: var(--bg-hover);
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.bd-app.is-new {
+  color: var(--fg-3);
+}
+/* The slot a new block takes: a dashed tile at the large mark's size. */
+.bd-slot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px dashed color-mix(in srgb, var(--mark-build) 60%, transparent);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--mark-build) 7%, transparent);
+  color: var(--mark-build);
+  font-size: 20px;
+}
+:root[data-theme="dark"] .bd-slot {
+  border-color: color-mix(in srgb, var(--ochre-300) 55%, transparent);
+  color: var(--ochre-300);
+}
+.bd-orgs {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+.bd-orgs-head,
+.bd-org {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+.bd-orgs-head > i,
+.bd-org > i {
+  font-size: 16px;
+  color: var(--fg-3);
+}
+.bd-orgs-head .pf-kbd {
+  margin-left: auto;
+}
+.bd-org {
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.bd-org > i {
+  color: var(--fg-brand);
+}
+
+@container pf-shot (max-width: 860px) {
+  .bd-launcher {
+    margin-left: 14px;
+  }
+}
+@container pf-shot (max-width: 560px) {
+  .bd-bg-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bd-bg-stats > :last-child {
+    display: none;
+  }
+  .bd-launcher {
+    width: auto;
+    margin: 54px 8px 8px;
+  }
+}

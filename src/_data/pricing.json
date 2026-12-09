@@ -43,5 +43,19 @@
       "seatLabel": "Scanners",
       "seatNote": "Billed by scanner, not by person. Floor staff accounts are unlimited."
     }
-  ]
+  ],
+  "build": {
+    "name": "Kickback Build",
+    "url": "/build/",
+    "from": 5000,
+    "summary": "A custom block, built into your Kickback account.",
+    "terms": "One-time build, plus a monthly fee on your platform plan. Needs a Kickback Platform subscription."
+  },
+  "labs": {
+    "name": "Kickback Labs",
+    "url": "/labs/",
+    "from": 25000,
+    "summary": "Fully custom software, dashboards and private AI. No platform needed.",
+    "terms": "Priced by scope. Ongoing maintenance is quoted with the project."
+  }
 }

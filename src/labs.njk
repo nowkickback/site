@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+permalink: /labs/
+activeNav: labs
+dataProduct: labs
+eleventyComputed:
+  title: "{{ labs.seo.title }}"
+  description: "{{ labs.seo.description }}"
+  ogTitle: "{{ labs.seo.ogTitle }}"
+  ogDescription: "{{ labs.seo.ogDescription }}"
+themeColor: "#4C5382"
+screenLabel: "Labs page"
+---
+{#- Kickback Labs. Copy lives in src/_data/labs.json; every amount comes from
+    src/_data/pricing.json. Case studies stay anonymous. -#}
+{% set talk = { label: "Talk to Us", href: site.salesUrl } %}
+{% set hero = labs.hero | merge({
+  metaHtml: "Projects start at " + (pricing.labs.from | usd) + ". No platform subscription needed.",
+  ctas: [
+    { label: talk.label, href: talk.href, style: "primary" },
+    { label: labs.hero.secondaryCta.label, href: labs.hero.secondaryCta.href, style: "secondary" }
+  ]
+}) %}
+{% include "sections/hero.njk" %}
+
+{% set section = labs.what %}
+{% include "sections/features.njk" %}
+
+{% set section = labs.privateAi | merge({ reversed: true }) %}
+{% include "sections/split.njk" %}
+
+{% set section = labs.work %}
+{% include "sections/case-studies.njk" %}
+
+{% set section = labs.how %}
+{% include "sections/steps.njk" %}
+
+{% set section = {
+  titleHtml: "Labs projects start at <strong>" + (pricing.labs.from | usd) + "</strong>.",
+  body: pricing.labs.terms + " No Kickback Platform subscription required.",
+  link: { label: "See Full Pricing", href: "/pricing/" }
+} %}
+{% include "sections/price-band.njk" %}
+
+{% set costAnswer = "Projects start at " + (pricing.labs.from | usd) + " and depend on scope. Ongoing maintenance is quoted with the project." %}
+{% set section = {
+  id: "faq",
+  title: "Questions About Labs",
+  items: [labs.faq[0], labs.faq[1], labs.faq[2], { id: "cost", q: "What does a Labs project cost?", a: costAnswer }, labs.faq[3]]
+} %}
+{% include "sections/faq.njk" %}
+
+{% set cta = labs.cta | merge({ primary: talk, secondary: { label: "See Kickback Build", href: pricing.build.url } }) %}
+{% include "sections/cta-banner.njk" %}

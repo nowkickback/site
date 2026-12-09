@@ -13,23 +13,26 @@
 
 {# Inline app-word: a brand-coloured word (uses --fg-brand) with a matching
    icon tile in front — mirrors the hero's Costing/Follow-Up treatment. #}
-{% macro hWord(word, icon) %}<span style="white-space:nowrap;color:var(--fg-brand)"><span class="kb-hword-icon" style="display:inline-flex;align-items:center;justify-content:center;width:1.02em;height:1.02em;border-radius:4px;background:var(--fg-brand);color:#fff;vertical-align:middle;margin-right:0.16em;position:relative;top:-0.05em"><i class="{{ icon }}" style="font-size:0.72em"></i></span>{{ word }}</span>{%- endmacro %}
+{% macro hWord(word, icon) %}<span style="white-space:nowrap;color:var(--fg-brand)"><span class="kb-hword-icon" style="display:inline-flex;align-items:center;justify-content:center;width:1.02em;height:1.02em;border-radius:0.28em;background:var(--fg-brand);color:#fff;vertical-align:middle;margin-right:0.16em;position:relative;top:-0.05em;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.12)"><i class="{{ icon }}" style="font-size:0.72em"></i></span>{{ word }}</span>{%- endmacro %}
+
+{# Inline app-word with an explicit mark colour, for copy that names several apps. #}
+{% macro appWord(word, icon, color) %}<span class="kb-appword" style="--app-color:{{ color }}"><span class="kb-appword-mark" aria-hidden="true"><i class="{{ icon }}"></i></span>{{ word }}</span>{%- endmacro %}
 
 {# FeatureCard — optional footer link (linkLabel + linkHref) pinned to the bottom #}
 {% macro featureCard(title, body, icon="", linkLabel="", linkHref="#") %}
-<div style="display:flex;flex-direction:column;padding:var(--space-8);background:var(--bg-surface);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);box-sizing:border-box;height:100%">
+<div style="display:flex;flex-direction:column;padding:var(--space-8);background:var(--bg-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);box-sizing:border-box;height:100%">
 {%- if icon %}<div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--bg-brand-subtle);color:var(--fg-brand);border-radius:var(--radius-sm);margin-bottom:var(--space-5)"><i class="{{ icon }}" style="font-size:22px"></i></div>{% endif -%}
 <h3 style="font-size:20px;font-weight:600;letter-spacing:-0.01em;margin:0 0 var(--space-3);color:var(--fg-1)">{{ title }}</h3>
 <p style="font-size:14px;color:var(--fg-2);line-height:1.55;margin:0">{{ body }}</p>
-{%- if linkLabel %}<a href="{{ linkHref }}" class="kb-feature-link" style="margin-top:auto;padding-top:var(--space-5);font-size:14px;font-weight:500;color:var(--fg-brand);text-decoration:none;display:inline-flex;align-items:center;gap:5px">{{ linkLabel }} →</a>{% endif -%}
+{%- if linkLabel %}<a href="{{ linkHref }}" class="kb-feature-link" style="margin-top:auto;padding-top:var(--space-5);font-size:14px;font-weight:600;color:var(--fg-brand);text-decoration:none;display:inline-flex;align-items:center;gap:5px">{{ linkLabel }} →</a>{% endif -%}
 </div>
 {%- endmacro %}
 
-{# StepCard #}
+{# StepCard — `num` is the step's position ("Step 1"); order matters here. #}
 {% macro stepCard(num, title, body, icon="") %}
-<div style="background:var(--bg-surface);border-radius:var(--radius-sm);padding:var(--space-8);box-shadow:var(--shadow-sm);position:relative;box-sizing:border-box;height:100%">
-{%- if num %}<div style="font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--fg-brand);letter-spacing:0.06em;margin-bottom:var(--space-4)">{{ num }}</div>{% endif -%}
+<div style="background:var(--bg-surface);border-radius:var(--radius-md);padding:var(--space-8);box-shadow:var(--shadow-sm);position:relative;box-sizing:border-box;height:100%">
 {%- if icon %}<div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--bg-brand-subtle);color:var(--fg-brand);border-radius:var(--radius-sm);margin-bottom:var(--space-5)"><i class="{{ icon }}" style="font-size:22px"></i></div>{% endif -%}
+{%- if num %}<div style="font-size:12px;font-weight:600;color:var(--fg-brand);margin-bottom:var(--space-2)">{{ num }}</div>{% endif -%}
 <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 var(--space-3);color:var(--fg-1)">{{ title }}</h3>
 <p style="font-size:14px;color:var(--fg-2);line-height:1.55;margin:0">{{ body }}</p>
 </div>
@@ -38,11 +41,11 @@
 {# SuiteCard — an app tile; the whole card links to href when given #}
 {% macro suiteCard(name, body, icon, color, href="", linkLabel="") %}
 {%- set tag = "a" if href else "div" -%}
-<{{ tag }} class="kb-suite{% if href %} is-clickable{% endif %}"{% if href %} href="{{ href }}"{% endif %} style="display:flex;flex-direction:column;min-height:200px;height:100%;padding:var(--space-6);background:var(--bg-surface);border-radius:var(--radius-sm);box-sizing:border-box;box-shadow:var(--shadow-sm);text-decoration:none;color:inherit">
-<span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#fff;background:{{ color }};border-radius:4px;margin-bottom:var(--space-3);box-shadow:0 1px 0 0 rgba(15,23,42,0.05), inset 0 1px 0 0 rgba(255,255,255,0.08)"><i class="{{ icon }}" style="font-size:22px"></i></span>
+<{{ tag }} class="kb-suite{% if href %} is-clickable{% endif %}"{% if href %} href="{{ href }}"{% endif %} style="display:flex;flex-direction:column;min-height:200px;height:100%;padding:var(--space-6);background:var(--bg-surface);border-radius:var(--radius-md);box-sizing:border-box;box-shadow:var(--shadow-sm);text-decoration:none;color:inherit">
+<span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#fff;background:{{ color }};border-radius:13px;margin-bottom:var(--space-4);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.12)"><i class="{{ icon }}" style="font-size:23px"></i></span>
 <div style="font-size:17px;font-weight:600;margin-bottom:6px;color:var(--fg-1)">{{ name }}</div>
 <p style="font-size:13px;color:var(--fg-2);line-height:1.5;margin:0;flex:1">{{ body }}</p>
-{%- if linkLabel %}<span class="kb-suite-link" style="margin-top:var(--space-4);font-size:13px;font-weight:500;color:var(--fg-1)">{{ linkLabel }} <span aria-hidden="true" style="color:{{ color }}">→</span></span>{% endif -%}
+{%- if linkLabel %}<span class="kb-suite-link" style="margin-top:var(--space-4);font-size:13px;font-weight:600;color:var(--fg-1)">{{ linkLabel }} <span aria-hidden="true" style="color:{{ color }}">→</span></span>{% endif -%}
 </{{ tag }}>
 {%- endmacro %}
 
@@ -52,27 +55,4 @@
 <source type="image/webp" srcset="/assets/troy-headshot.webp">
 <img{% if className %} class="{{ className }}"{% endif %} src="/assets/troy-headshot.png" alt="{{ alt }}"{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %} decoding="async" loading="lazy">
 </picture>
-{%- endmacro %}
-
-{# Quote #}
-{% macro quote(text, eyebrow="", byline="") %}
-<div style="text-align:center;max-width:760px;margin:0 auto">
-{%- if eyebrow %}<div class="ks-eyebrow" style="margin-bottom:16px">{{ eyebrow }}</div>{% endif -%}
-<p style="font-family:var(--font-display);font-size:32px;line-height:1.25;letter-spacing:-0.02em;font-weight:500;color:var(--fg-1);margin:0 0 24px"><span style="color:var(--fg-brand);margin-right:4px">“</span>{{ text }}<span style="color:var(--fg-brand);margin-left:2px">”</span></p>
-{%- if byline %}<div style="font-size:13px;color:var(--fg-3)">{{ byline }}</div>{% endif -%}
-</div>
-{%- endmacro %}
-
-{# PricingTier — features is an array of strings; cta is prebuilt button markup #}
-{% macro pricingTier(name, price, features, cta, tag="", per="/mo", ribbon="", highlighted=false) %}
-<div style="position:relative;padding:var(--space-8);background:var(--bg-surface);border-radius:var(--radius-sm);box-shadow:{% if highlighted %}var(--shadow-lg){% else %}var(--shadow-sm){% endif %};box-sizing:border-box;height:100%">
-{%- if ribbon %}<span style="position:absolute;top:-11px;left:var(--space-6);background:var(--accent-600);color:#fff;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:0.08em;padding:4px 10px;border-radius:var(--radius-sm)">{{ ribbon }}</span>{% endif -%}
-{%- if tag %}<div style="font-family:var(--font-mono);font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:var(--space-3)">{{ tag }}</div>{% endif -%}
-<div style="font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--fg-1);margin-bottom:var(--space-4);letter-spacing:-0.01em">{{ name }}</div>
-<div style="display:flex;align-items:baseline;gap:2px;margin-bottom:var(--space-6)"><span style="font-family:var(--font-mono);font-size:20px;color:var(--fg-2);font-weight:500">$</span><span style="font-family:var(--font-mono);font-size:56px;font-weight:500;color:var(--fg-1);letter-spacing:-0.03em;line-height:1">{{ price }}</span><span style="font-family:var(--font-mono);font-size:14px;color:var(--fg-3);margin-left:2px">{{ per }}</span></div>
-{%- if cta %}<div style="margin-bottom:var(--space-6)">{{ cta | safe }}</div>{% endif -%}
-<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-3)">
-{%- for item in features %}<li style="display:flex;align-items:flex-start;gap:var(--space-3);font-size:14px;color:var(--fg-2);line-height:1.4"><span style="flex:0 0 auto;margin-top:3px;color:var(--fg-brand);font-size:14px" aria-hidden="true">✓</span>{{ item }}</li>{% endfor -%}
-</ul>
-</div>
 {%- endmacro %}

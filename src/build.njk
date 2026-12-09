@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+permalink: /build/
+activeNav: build
+dataProduct: build
+eleventyComputed:
+  title: "{{ build.seo.title }}"
+  description: "{{ build.seo.description }}"
+  ogTitle: "{{ build.seo.ogTitle }}"
+  ogDescription: "{{ build.seo.ogDescription }}"
+themeColor: "#95620E"
+screenLabel: "Build page"
+---
+{#- Kickback Build. Copy lives in src/_data/build.json; every amount comes from
+    src/_data/pricing.json. Services lead with Talk to Us (site.salesUrl). -#}
+{% set talk = { label: "Talk to Us", href: site.salesUrl } %}
+{% set hero = build.hero | merge({
+  metaHtml: "From " + (pricing.build.from | usd) + " to build, plus a monthly fee on your <a href=\"/platform/\">Kickback Platform</a> plan",
+  ctas: [
+    { label: talk.label, href: talk.href, style: "primary" },
+    { label: build.hero.secondaryCta.label, href: build.hero.secondaryCta.href, style: "secondary" }
+  ]
+}) %}
+{% include "sections/hero.njk" %}
+
+{% set section = build.blocks %}
+{% include "sections/features.njk" %}
+
+{% set section = build.how %}
+{% include "sections/steps.njk" %}
+
+{% set section = build.split %}
+{% include "sections/automation.njk" %}
+
+{% set section = {
+  titleHtml: "Builds start at <strong>" + (pricing.build.from | usd) + "</strong>.",
+  body: pricing.build.terms + " The platform is " + (pricing.platform.monthly | usd) + "/mo, " + (pricing.platform.waiver | lower) + ".",
+  link: { label: "See Full Pricing", href: "/pricing/" }
+} %}
+{% include "sections/price-band.njk" %}
+
+{% set costAnswer = "Builds start at " + (pricing.build.from | usd) + ", one time. Each block adds a monthly fee to your platform plan, and we quote both before any work starts." %}
+{% set section = {
+  id: "faq",
+  title: "Questions About Build",
+  items: [build.faq[0], build.faq[1], { id: "cost", q: "What does a build cost?", a: costAnswer }, build.faq[2]]
+} %}
+{% include "sections/faq.njk" %}
+
+{% set cta = build.cta | merge({ primary: talk, secondary: { label: "Book a Platform Demo", href: site.demoUrl } }) %}
+{% include "sections/cta-banner.njk" %}
