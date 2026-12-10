@@ -1,10 +1,9 @@
 {# Copy on one side, a hand-built mockup (`shot`, a partial in shots/) on the other. #}
 {% set s = section %}
-<section class="section {{ s.surface or 'section-surface' }}"{% if s.id %} id="{{ s.id }}"{% endif %}>
+<section class="section{% if s.surface %} {{ s.surface }}{% endif %}"{% if s.id %} id="{{ s.id }}"{% endif %}>
   <div class="container">
     <div class="split{% if s.reversed %} split-reversed{% endif %}">
       <div class="split-copy reveal-group">
-        {% if s.eyebrow %}<div class="ks-eyebrow split-eyebrow reveal">{{ s.eyebrow }}</div>{% endif %}
         <h2 class="ks-h1 split-title reveal">{{ s.title }}</h2>
         {% if s.bodyHtml %}
         <p class="split-body reveal">{{ s.bodyHtml | safe }}</p>

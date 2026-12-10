@@ -1,0 +1,475 @@
+/* Labs mockups: an owner dashboard in the glass app style, and a diagram of
+   private AI on the customer's own network. The dashboard's chrome is the
+   shared pf-* shell in platform.css. Both shots re-point the brand tokens
+   at the Labs dusk accent (--mark-labs) so they read the same on any page.
+   Everything here is prefixed lb-. */
+
+.lb-shot {
+  --accent-rgb: 95, 103, 156;
+  --fg-brand: var(--dusk-600);
+  --bg-brand: var(--dusk-600);
+  --bg-brand-subtle: var(--dusk-50);
+  --border-brand: var(--dusk-500);
+}
+:root[data-theme="dark"] .lb-shot {
+  --fg-brand: var(--dusk-300);
+  --bg-brand-subtle: rgba(95, 103, 156, 0.2);
+}
+
+/* ======================================================================
+   Hero: owner dashboard
+   ====================================================================== */
+
+.lb-dash .pf-side {
+  flex-basis: 196px;
+}
+.lb-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.lb-stat {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 16px;
+}
+.lb-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.lb-stat-label i {
+  font-size: 14px;
+}
+.lb-stat-value {
+  font: 600 24px/1.1 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--fg-1);
+  font-variant-numeric: tabular-nums;
+}
+.lb-stat-sub {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-success);
+  font-variant-numeric: tabular-nums;
+}
+.lb-stat-sub i {
+  font-size: 12px;
+}
+/* Meter with a target tick: Job GM against its target. */
+.lb-meter {
+  position: relative;
+  height: 6px;
+  margin-top: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+}
+.lb-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--fg-success);
+}
+.lb-meter > i {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--fg-1);
+}
+
+.lb-chart {
+  padding: 14px 16px 12px;
+}
+.lb-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lb-chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.lb-chart-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.lb-chart-key::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--bg-brand);
+  opacity: 0.4;
+}
+/* No viewBox: x runs in percent and y in pixels, so the bars stretch with
+   the card while the labels keep their size. */
+.lb-bars {
+  display: block;
+  width: 100%;
+  height: 190px;
+  margin-top: 8px;
+  overflow: visible;
+}
+.lb-grid line {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+}
+.lb-grid line:last-child {
+  stroke: var(--border-default);
+}
+.lb-ax {
+  font: 500 11px var(--font-sans);
+  fill: var(--fg-4);
+  font-variant-numeric: tabular-nums;
+}
+.lb-ax-now {
+  font-weight: 600;
+  fill: var(--fg-1);
+}
+.lb-bar {
+  fill: var(--bg-brand);
+}
+.lb-bar-now {
+  fill-opacity: 0.4;
+}
+:root[data-theme="dark"] .lb-bar {
+  fill: var(--dusk-500);
+}
+.lb-tag rect {
+  fill: var(--fg-1);
+}
+.lb-tag text {
+  font: 600 11px var(--font-sans);
+  fill: var(--bg-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-conns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 12px 16px;
+}
+.lb-conns-title {
+  margin-right: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.lb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px 0 9px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-1);
+  white-space: nowrap;
+}
+.lb-chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fg-success);
+}
+.lb-chip span {
+  color: var(--fg-3);
+}
+.lb-chip.is-syncing::before {
+  background: var(--fg-info);
+}
+
+@container pf-shot (max-width: 760px) {
+  .lb-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container pf-shot (max-width: 560px) {
+  .lb-dash .pf-toolbar {
+    flex-wrap: wrap;
+  }
+  .lb-dash .pf-spacer {
+    display: none;
+  }
+  .lb-period {
+    order: 3;
+    width: 100%;
+  }
+  .lb-period > span {
+    padding: 0 6px;
+  }
+  .lb-stat {
+    padding: 12px 14px;
+  }
+  .lb-stat-value {
+    font-size: 21px;
+  }
+  .lb-ax {
+    font-size: 10px;
+  }
+  .lb-chart-key {
+    display: none;
+  }
+  .lb-conns-title {
+    width: 100%;
+  }
+}
+
+/* ======================================================================
+   Split: private AI on your own network
+   ====================================================================== */
+
+.lb-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 22px 24px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+}
+/* The office network: a dashed boundary with its name on the line. */
+.lb-net {
+  position: relative;
+  align-self: stretch;
+  padding: 30px 18px 20px;
+  border: 1.5px dashed color-mix(in srgb, var(--fg-brand) 50%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--bg-brand-subtle) 55%, transparent);
+}
+.lb-net-label {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 12px 0 9px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  box-shadow: 0 1px 2px rgba(26, 22, 20, 0.05), inset 0 0 0 1px color-mix(in srgb, var(--fg-brand) 35%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-brand);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+.lb-net-label i {
+  font-size: 14px;
+}
+.lb-nodes {
+  display: flex;
+  align-items: center;
+}
+.lb-node {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 10px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+.lb-node.is-hub {
+  flex-grow: 1.3;
+  padding-top: 16px;
+  padding-bottom: 15px;
+  box-shadow: 0 0 0 2px var(--border-brand), var(--shadow-md);
+}
+.lb-node-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--fg-1);
+  text-wrap: balance;
+}
+.lb-node-text {
+  display: grid;
+  gap: 3px;
+}
+.lb-node-sub {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--fg-3);
+  text-wrap: balance;
+}
+.lb-node-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--bg-brand-subtle);
+  color: var(--fg-brand);
+  font-size: 18px;
+}
+.lb-avatars {
+  display: flex;
+  height: 32px;
+  align-items: center;
+}
+.lb-avatars span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-warning-subtle);
+  color: var(--fg-warning);
+  font-size: 13px;
+  box-shadow: 0 0 0 2px var(--bg-surface);
+}
+.lb-avatars span + span {
+  margin-left: -7px;
+}
+.lb-avatars span:nth-child(2) {
+  background: var(--bg-info-subtle);
+  color: var(--fg-info);
+}
+.lb-avatars span:nth-child(3) {
+  background: var(--bg-success-subtle);
+  color: var(--fg-success);
+}
+/* Connector between two nodes inside the network. */
+.lb-link {
+  position: relative;
+  flex: 0 0 26px;
+  height: 2px;
+  background: color-mix(in srgb, var(--fg-brand) 55%, transparent);
+}
+.lb-link::before,
+.lb-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--fg-brand);
+}
+.lb-link::before { left: -3px; }
+.lb-link::after { right: -3px; }
+
+/* The way out, cut. */
+.lb-cut {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 10px;
+  align-self: stretch;
+}
+.lb-cut-line {
+  grid-column: 2;
+  justify-self: center;
+  width: 0;
+  height: 16px;
+  border-left: 2px dashed var(--border-default);
+}
+.lb-stop {
+  grid-column: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-danger-subtle);
+  color: var(--fg-danger);
+  font-size: 17px;
+  box-shadow: 0 0 0 3px var(--bg-surface);
+}
+.lb-caption {
+  grid-column: 3;
+  grid-row: 2;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--fg-2);
+}
+.lb-internet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1.5px var(--border-subtle);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg-3);
+}
+.lb-internet .lb-node-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-sunken);
+  color: var(--fg-3);
+  font-size: 16px;
+}
+
+@container pf-shot (max-width: 480px) {
+  .lb-diagram {
+    padding: 28px 14px 20px;
+  }
+  .lb-net {
+    padding: 28px 14px 16px;
+  }
+  .lb-nodes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lb-node {
+    flex-direction: row;
+    gap: 12px;
+    padding: 12px 14px;
+    text-align: left;
+  }
+  .lb-link {
+    flex: 0 0 22px;
+    width: 2px;
+    height: auto;
+    margin: 0 auto;
+  }
+  .lb-link::before,
+  .lb-link::after {
+    top: auto;
+    left: 50%;
+    right: auto;
+    margin: 0 0 0 -3px;
+  }
+  .lb-link::before { top: -3px; }
+  .lb-link::after { bottom: -3px; }
+}

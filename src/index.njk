@@ -1,13 +1,13 @@
 ---
 layout: layouts/home.njk
 permalink: /
-title: "Kickback — AI for the back office"
+title: "Kickback — One platform for the back office"
 description: "Connect your CRM and supplier accounts once. Kickback costs the jobs, chases the unsold estimates, and surfaces only what needs a human. Built by home-services owners."
-ogTitle: "Kickback — AI for the back office"
+ogTitle: "Kickback — One platform for the back office"
 ogDescription: "Connect your CRM and supplier accounts once. Kickback costs the jobs, chases unsold estimates, and surfaces only what needs a human."
 themeColor: "#DE4444"
 ---
-{% from "macros/ds.njk" import button, featureCard, suiteCard, stepCard, pricingTier, hWord %}
+{% from "macros/ds.njk" import button, featureCard, suiteCard, stepCard, hWord, appWord %}
 {% set demoUrl = site.demoUrl %}
 
 <section id="top" class="kb-hero">
@@ -16,114 +16,20 @@ themeColor: "#DE4444"
 <h1 class="kb-hero-h1" data-reveal="1" data-delay="60">
 <span class="kb-h1-line1">No <span class="kb-h1-typing">typing</span>.<span class="kb-h1-cursor" aria-hidden="true"></span><br class="kb-h1-br-mobile"> No <span class="kb-h1-chat-pill" aria-hidden="true"><span class="kb-h1-chat-dots"><span></span><span></span><span></span></span></span>chat bots.</span><br><span class="kb-h1-brand-line"><span class="kb-h1-mark-wrap" aria-hidden="true"><img class="kb-h1-mark" src="/assets/icon-on-dark.svg" alt="" width="60" height="52"></span><span class="kb-h1-accent">Kickback</span> the busy work.</span>
 </h1>
-<p data-reveal="1" data-delay="120" style="font-size:clamp(16px,2vw,19px);color:var(--fg-2);max-width:720px;margin:var(--space-6) auto 0;line-height:1.55;text-wrap:pretty">Built by home-services owners. Fly through <span style="white-space:nowrap;color:var(--moss-600);font-weight:600"><span style="display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:4px;background:var(--moss-500);color:#fff;vertical-align:middle;margin-right:0.2em;position:relative;top:-0.06em" aria-hidden="true"><i class="ph-fill ph-currency-dollar" style="font-size:0.82em"></i></span>Costing</span>, never forget another <span style="white-space:nowrap;color:var(--tide-600);font-weight:600"><span style="display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:4px;background:var(--tide-500);color:#fff;vertical-align:middle;margin-right:0.2em;position:relative;top:-0.06em" aria-hidden="true"><i class="ph-fill ph-chats" style="font-size:0.82em"></i></span>Follow-Up</span>, know every piece in <span style="white-space:nowrap;color:var(--steel-600);font-weight:600"><span style="display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:4px;background:var(--steel-500);color:#fff;vertical-align:middle;margin-right:0.2em;position:relative;top:-0.06em" aria-hidden="true"><i class="ph-fill ph-package" style="font-size:0.82em"></i></span>Warehouse</span>, and get your weekend back.</p>
-<div data-reveal="1" data-delay="180" style="display:flex;justify-content:center;gap:var(--space-3);margin-top:var(--space-8);flex-wrap:wrap">
+<p class="kb-hero-lede" data-reveal="1" data-delay="120">Built by home-services owners. Fly through {{ appWord("Costing", "ph-fill ph-currency-dollar", "var(--mark-costing)") }}, never forget another {{ appWord("Follow-Up", "ph-fill ph-chats", "var(--mark-follow-up)") }}, know every piece in {{ appWord("Warehouse", "ph-fill ph-package", "var(--mark-warehouse)") }}, and get your weekend back.</p>
+<div class="kb-hero-ctas" data-reveal="1" data-delay="180">
 {{ button("Book a Demo", demoUrl, "primary", "lg") }}
 {{ button("See the Apps", "#apps", "secondary", "lg") }}
 </div>
 </div>
-
-<div data-reveal="1" data-delay="300" class="kb-hero-shot">
-<div data-parallax="desk" data-parallax-speed="0.14" class="kb-shot-window" style="border-radius:8px;background:var(--bg-surface);box-shadow:var(--shadow-xl);overflow:hidden;will-change:transform">
-<div style="display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;background:var(--kb-shot-chrome);border-bottom:1px solid var(--border-subtle)">
-<span style="width:11px;height:11px;border-radius:999px;background:#E5695C"></span>
-<span style="width:11px;height:11px;border-radius:999px;background:#E8B84B"></span>
-<span style="width:11px;height:11px;border-radius:999px;background:#8CB85C"></span>
-</div>
-<div data-two-col="1" style="display:grid;grid-template-columns:250px minmax(0,1fr);min-height:352px">
-<div data-shot-list="1" class="cs-hb-list" style="border-right:1px solid var(--border-subtle);background:var(--kb-shot-chrome);padding:12px 0">
-<div class="cs-hb-head"><span>Invoice Inbox</span><span class="cs-nav-count" data-queue-count="1">94</span><span class="cs-btn"><i class="ph ph-funnel"></i>Filters</span></div>
-<div style="display:flex;flex-direction:column">
-<div class="cs-hb-row is-selected"><span class="cs-tile cs-tile-sw">SW</span><span class="cs-qbody"><span class="cs-qnum">4387-2</span><span class="cs-qamt">$612.40</span><span class="cs-qsub"><span class="cs-po">2214 WESTOVER</span></span><span class="cs-qdate">Oct 24 <span class="cs-bars" data-tier="close_call" data-level="2"><i></i><i></i><i></i><i></i></span></span></span></div>
-<div class="cs-hb-row" style="animation:kbRowClear 14s linear infinite"><span class="cs-tile cs-tile-thd"><img src="/assets/vendors/home-depot.svg" alt=""></span><span class="cs-qbody"><span class="cs-qnum">H0381-55210</span><span class="cs-qamt">$1,284.55</span><span class="cs-qsub"><span class="cs-po">1046</span><span>&middot;</span><span class="cs-cust">Avery Thompson</span></span><span class="cs-qdate">Oct 24 <span class="cs-bars" data-tier="job_set" data-level="4"><i></i><i></i><i></i><i></i></span></span></span></div>
-<div class="cs-hb-row" style="animation:kbRowClear 14s linear infinite 3.5s"><span class="cs-tile cs-tile-lowes"><img src="/assets/vendors/lowes.svg" alt=""></span><span class="cs-qbody"><span class="cs-qnum">907314</span><span class="cs-qamt">$258.49</span><span class="cs-qsub"><span class="cs-po">CARTER CT</span></span><span class="cs-qdate">Oct 23 <span class="cs-bars" data-tier="close_call" data-level="3"><i></i><i></i><i></i><i></i></span></span></span></div>
-<div class="cs-hb-row" style="animation:kbRowClear 14s linear infinite 7s"><span class="cs-tile cs-tile-spectrum">SP</span><span class="cs-qbody"><span class="cs-qnum">SP-118204</span><span class="cs-qamt">$96.12</span><span class="cs-qsub"><span class="cs-po">(no P/O)</span></span><span class="cs-qdate">Oct 22 <span class="cs-bars" data-tier="no_clear_fit" data-level="1"><i></i><i></i><i></i><i></i></span></span></span></div>
-<div class="cs-hb-row" style="animation:kbRowClear 14s linear infinite 10.5s"><span class="cs-tile cs-tile-am">AM</span><span class="cs-qbody"><span class="cs-qnum">Q-50217</span><span class="cs-qamt">$4,860.00</span><span class="cs-qsub"><span class="cs-po">1044</span><span>&middot;</span><span class="cs-cust">Ruth Callahan</span></span><span class="cs-qdate">Oct 22 <span class="cs-bars" data-tier="job_set" data-level="4"><i></i><i></i><i></i><i></i></span></span></span></div>
-<div class="cs-hb-row"><span class="cs-tile cs-tile-sw">SW</span><span class="cs-qbody"><span class="cs-qnum">4380-9</span><span class="cs-qamt">$45.32</span><span class="cs-qsub"><span class="cs-po">1042</span><span>&middot;</span><span class="cs-cust">Maria Lopez</span></span><span class="cs-qdate">Oct 22 <span class="cs-bars" data-tier="job_set" data-level="4"><i></i><i></i><i></i><i></i></span></span></span></div>
-</div>
-</div>
-<div class="kb-shot-panel cs-hb-panel" style="padding:16px 22px;display:flex;flex-direction:column;gap:10px">
-<div class="cs-card cs-invoice-head"><span class="cs-tile cs-tile-lg cs-tile-sw">SW</span><span class="cs-qbody"><span class="cs-qnum">4387-2</span><span class="cs-qamt">$612.40</span><span class="cs-qsub"><span class="cs-po">2214 WESTOVER</span></span><span class="cs-qdate">Oct 24 <span class="cs-bars" data-tier="close_call" data-level="2"><i></i><i></i><i></i><i></i></span></span></span></div>
-<div class="cs-panel-row"><span>Matching Suggestions</span><span class="cs-hints"><span><span class="cs-key">1</span>-<span class="cs-key">3</span> select &middot; <span class="cs-key">Enter</span> confirm</span></span></div>
-<div class="cs-cards">
-<div class="cs-card cs-suggest is-selected" style="animation:kbSweep 14s ease-in-out infinite"><span class="cs-key">1</span><span class="cs-suggest-body"><span class="cs-suggest-name">Dana Whitfield <span class="cs-suggested"><i class="ph ph-magic-wand"></i>Suggested</span></span><span class="cs-suggest-meta"><span><i class="ph ph-map-pin"></i>2214 Westover Hills Blvd, Richmond, VA</span><span>&middot;</span><span><i class="ph ph-calendar"></i>2026-10-20 - 2026-10-27</span></span><span class="cs-chips"><span class="cs-chip cs-chip-success"><i class="ph ph-check"></i>Job Address Match</span><span class="cs-chip cs-chip-muted"><i class="ph ph-tilde"></i>Within Job Dates</span></span></span><span class="cs-jobno">1187</span><span class="cs-btn">Match &rarr;</span></div>
-<div class="cs-card cs-suggest"><span class="cs-key">2</span><span class="cs-suggest-body"><span class="cs-suggest-name">Marcus Bell</span><span class="cs-suggest-meta"><span><i class="ph ph-map-pin"></i>2214 Westover Rd, Midlothian, VA</span><span>&middot;</span><span><i class="ph ph-calendar"></i>2026-10-02 - 2026-10-09</span></span><span class="cs-chips"><span class="cs-chip cs-chip-success"><i class="ph ph-check"></i>Job Address Match</span></span></span><span class="cs-jobno">1179</span></div>
-<div class="cs-card cs-suggest"><span class="cs-key">3</span><span class="cs-suggest-body"><span class="cs-suggest-name">Priya Natarajan</span><span class="cs-suggest-meta"><span><i class="ph ph-map-pin"></i>418 Westview Dr, Richmond, VA</span><span>&middot;</span><span><i class="ph ph-calendar"></i>2026-10-21</span></span><span class="cs-chips"><span class="cs-chip cs-chip-muted"><i class="ph ph-tilde"></i>Within Job Dates</span></span></span><span class="cs-jobno">1190</span></div>
-</div>
-<div class="cs-hb-actions">
-<span class="cs-card"><span class="cs-key">S</span><i class="ph ph-magnifying-glass"></i>Search</span>
-<span class="cs-card"><span class="cs-key">O</span><i class="ph ph-circle-dashed"></i>Overhead</span>
-<span class="cs-card"><span class="cs-key">I</span><i class="ph ph-x"></i>Ignore</span>
-</div>
-<div class="cs-hb-toast"><span style="animation:kbCheckIn 14s ease-in-out infinite;color:var(--fg-success);display:flex"><i class="ph-fill ph-check-circle"></i></span>Matched #4387-2 to Dana Whitfield.</div>
-</div>
-</div>
-</div>
-<div class="kb-phone" data-parallax="phone" data-parallax-speed="0.32" style="will-change:transform">
-<div class="kb-phone-body">
-<div class="kb-phone-screen">
-<div class="kb-phone-island" aria-hidden="true"></div>
-<div class="kb-phone-head" aria-hidden="true">
-<span class="kb-phone-back"><i class="ph ph-caret-left"></i></span>
-<span class="kb-phone-title">Outbox</span>
-<span class="kb-phone-undo"><i class="ph ph-arrow-u-up-left"></i></span>
-</div>
-<div class="kb-deck">
-<article class="kb-deck-card">
-<div class="kb-deck-chips"><span class="is-done">✓ Call</span><span class="is-active is-text">Text</span><span>Done</span></div>
-<div class="kb-deck-title">
-<span class="kb-deck-who"><strong>Ana Ruiz</strong><span>TOUCH 1 OF 1 · STEP 2/2</span></span>
-<span class="kb-deck-amt"><strong>$8,450.00</strong><span>Asked: today</span></span>
-</div>
-<div class="kb-deck-rule" aria-hidden="true"></div>
-<p class="kb-deck-body">Hi Ana, it's Mike from Northline. You asked me to check back today about the porch. I attached photos of one we finished last month in the same gray.</p>
-<div class="kb-deck-media"><span class="kb-deck-media-icon"><i class="ph ph-image" aria-hidden="true"></i></span><span class="kb-deck-media-main"><strong>Gray porch, finished</strong><span>AI-PICKED · RIDES WITH THIS TEXT</span></span><span class="kb-deck-media-more">↑ details</span></div>
-<span class="kb-deck-stamp" aria-hidden="true">SEND</span>
-</article>
-<article class="kb-deck-card">
-<div class="kb-deck-chips"><span class="is-done">✓ Call</span><span class="is-done">✓ Text</span><span class="is-active is-email">Email</span><span>Done</span></div>
-<div class="kb-deck-title">
-<span class="kb-deck-who"><strong>Kim Byrd</strong><span>TOUCH 3 OF 4 · STEP 3/3</span></span>
-<span class="kb-deck-amt"><strong>$12,300.00</strong><span>7 days ago</span></span>
-</div>
-<div class="kb-deck-rule" aria-hidden="true"></div>
-<div class="kb-deck-eyebrow">Subject</div>
-<div class="kb-deck-subject">Still holding your spot this month</div>
-<p class="kb-deck-body">Hi Kim, we can still hold a start date this month for the kitchen. Want me to pencil you in, or is there anything on the quote I can clear up?</p>
-<span class="kb-deck-stamp" aria-hidden="true">SEND</span>
-</article>
-<article class="kb-deck-card">
-<div class="kb-deck-chips"><span class="is-active is-call">Call</span><span>Email</span><span>Done</span></div>
-<div class="kb-deck-title">
-<span class="kb-deck-who"><strong>Tom Salas</strong><span>TOUCH 2 OF 4 · STEP 1/2</span></span>
-<span class="kb-deck-amt"><strong>$4,980.00</strong><span>3 days ago</span></span>
-</div>
-<div class="kb-deck-rule" aria-hidden="true"></div>
-<div class="kb-deck-eyebrow kb-deck-eyebrow--call">Call brief</div>
-<p class="kb-deck-body kb-deck-goal">Quick check-in: any questions on the quote we left you?</p>
-<p class="kb-deck-opener">“Hi Tom, it's Jess from Northline, checking in on your estimate…”</p>
-<ul class="kb-deck-points"><li>Quote of $4,980.00</li><li>Competing bids: 2</li></ul>
-<span class="kb-deck-stamp" aria-hidden="true">CALL</span>
-</article>
-</div>
-<div class="kb-deck-actions" aria-hidden="true">
-<span class="kb-deck-act kb-deck-act--skip"><i class="ph ph-x"></i></span>
-<span class="kb-deck-act kb-deck-act--details"><i class="ph ph-arrow-up"></i></span>
-<span class="kb-deck-act kb-deck-act--rework"><i class="ph ph-sparkle"></i></span>
-<span class="kb-deck-act kb-deck-act--send"><i class="ph-fill ph-paper-plane-tilt kb-send-icon kb-send-icon--send"></i><i class="ph-fill ph-phone kb-send-icon kb-send-icon--call"></i></span>
-</div>
-<div class="kb-phone-homebar" aria-hidden="true"></div>
-</div>
-</div>
-</div>
-</div>
+{% include "partials/home-hero-shot.njk" %}
 </section>
 
-<section class="kb-vendors">
-<div class="kb-container" style="padding-bottom:var(--space-4);text-align:center">
-<span data-reveal="1" style="display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-3)">Works with the Tools, Vendors, and CRM you already use</span>
+<section class="kb-vendors" aria-label="Suppliers Kickback connects to">
+<div class="kb-container">
+<p class="kb-vendors-label" data-reveal="1">Works with the tools, vendors and CRM you already use</p>
 </div>
-<div style="position:relative;mask-image:linear-gradient(to right,transparent,black 12%,black 88%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 12%,black 88%,transparent)">
+<div class="kb-vendors-track">
 <div style="display:flex;width:max-content;animation:kbMarquee 60s linear infinite">
 {#- Only suppliers Kickback connects to. Each half of the track holds the set
     twice so the -50% marquee loop never shows a gap at wide viewports. -#}
@@ -144,50 +50,49 @@ themeColor: "#DE4444"
 </div>
 </section>
 
-<section id="platform" class="kb-section" data-pad="1" style="background:var(--bg-surface)">
+<section id="platform" class="kb-section" data-pad="1">
 <div class="kb-container">
-<div data-reveal="1" class="kb-section-head kb-container--copy" style="max-width:760px">
-<span style="display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-brand);margin-bottom:var(--space-3)">The Kickback Platform</span>
-<h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-0.025em;font-weight:600;margin:0;text-wrap:balance">No imports. No &ldquo;onboarding&rdquo;.<br>Your data is already where it belongs.</h2>
+<div data-reveal="1" class="kb-section-head kb-container--copy">
+<h2 class="kb-h2">One platform under everything we build.</h2>
+<p class="kb-lede">Connect your CRM, supplier accounts, payroll and call recordings once. Every app reads the same jobs, customers and team, and writes back where the work belongs.</p>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:var(--space-4);margin-bottom:var(--space-4)">
-<div data-reveal="1" style="flex:1 1 200px;padding:var(--space-6);background:var(--bg-page);border-radius:2px;box-shadow:var(--shadow-sm)">
-<div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:10px">Jobs Costed in &lt; 5 minutes</div>
-<div style="font-family:var(--font-display);font-size:clamp(34px,4.5vw,44px);font-weight:600;letter-spacing:-0.03em;line-height:1"><span data-count="12480" data-suffix="">12,480</span></div>
+<div class="kb-engine" data-reveal="1">
+<dl class="kb-engine-stats">
+<div><dt>Jobs costed in under 5 minutes</dt><dd><span data-count="12480" data-suffix="">12,480</span></dd></div>
+<div><dt>Follow-ups sent</dt><dd><span data-count="416000" data-suffix="">416,000</span></dd></div>
+<div><dt>Average morning clear</dt><dd><span data-count="15" data-suffix="">15</span><small>min</small></dd></div>
+<div><dt>Hours saved</dt><dd><span data-count="1900" data-suffix="+">1,900+</span></dd></div>
+</dl>
+<div class="kb-engine-principles">
+<div>
+<span class="kb-engine-icon" aria-hidden="true"><i class="ph ph-plugs-connected"></i></span>
+<h3>Just connect and go.</h3>
+<p>Link your CRM, vendors and other tools once. The platform keeps everything in sync and posts changes back where they belong. Keep using the tools you already know.</p>
 </div>
-<div data-reveal="1" data-delay="60" style="flex:1 1 200px;padding:var(--space-6);background:var(--bg-page);border-radius:2px;box-shadow:var(--shadow-sm)">
-<div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:10px">Follow-Ups Sent</div>
-<div style="font-family:var(--font-display);font-size:clamp(34px,4.5vw,44px);font-weight:600;letter-spacing:-0.03em;line-height:1"><span data-count="416000" data-suffix="">416,000</span></div>
+<div>
+<span class="kb-engine-icon" aria-hidden="true"><i class="ph ph-sparkle"></i></span>
+<h3>AI that's not an afterthought.</h3>
+<p>Kickback was built with AI from the start, so you don't hunt for information or chat with a robot about what should happen. You only act on what needs a human.</p>
 </div>
-<div data-reveal="1" data-delay="120" style="flex:1 1 200px;padding:var(--space-6);background:var(--bg-page);border-radius:2px;box-shadow:var(--shadow-sm)">
-<div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:10px">Avg Morning Clear</div>
-<div style="font-family:var(--font-display);font-size:clamp(34px,4.5vw,44px);font-weight:600;letter-spacing:-0.03em;line-height:1;white-space:nowrap"><span data-count="15" data-suffix="">15</span><span style="font-size:0.45em;letter-spacing:-0.02em;margin-left:0.15em;color:var(--fg-3);font-weight:500">min</span></div>
-</div>
-<div data-desk data-reveal="1" data-delay="150" aria-hidden="true" style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:clamp(30px,4vw,44px);font-weight:600;color:var(--fg-3)">=</div>
-<div data-reveal="1" data-delay="180" style="flex:1 1 200px;padding:var(--space-6);background:var(--bg-page);border-radius:2px;box-shadow:var(--shadow-sm)">
-<div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:10px">Hours Saved</div>
-<div style="font-family:var(--font-display);font-size:clamp(34px,4.5vw,44px);font-weight:600;letter-spacing:-0.03em;line-height:1"><span data-count="1900" data-suffix="+">1,900+</span></div>
+<div>
+<span class="kb-engine-icon" aria-hidden="true"><i class="ph ph-trophy"></i></span>
+<h3>By owners, for owners.</h3>
+<p>We built Kickback to fix our own businesses. Every feature we demo is live and working today. We got our weekends back, and we didn't have to hire anyone to do it.</p>
 </div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4)">
-<div data-reveal="1">{{ featureCard("Just connect and go.", "Link your CRM, Vendors, and other tools once. Platform keeps everything in sync, and posts back changes where they belong. Keep using the tools you already know and love, we're just here to make it better.", "ph ph-plugs-connected", "Check out the apps", "#apps") }}</div>
-<div data-reveal="1" data-delay="80">{{ featureCard("AI that's not an afterthought.", "Since we built Kickback with AI baked-in from the start, you don't waste time hunting for information or chatting about what should happen with a robot. You'll only need to take action on what needs a human touch, and we'll take care of the rest.", "ph ph-sparkle", "See the Platform", "/platform/") }}</div>
-<div data-reveal="1" data-delay="160">{{ featureCard("By owners, for owners.", "We created Kickback to solve a problem in our own businesses, not because we wanted a piece of the AI bubble. No sales bullsh*t, every feature we demo is live and working today. We finally got our weekends back, and we didn't have to hire anyone to do it.", "ph ph-trophy") }}</div>
 </div>
 </div>
 </section>
 
-<section id="apps" class="kb-section" data-pad="1" style="border-top:1px solid var(--border-subtle)">
+<section id="apps" class="kb-section" data-pad="1">
 <div class="kb-container">
-<div data-reveal="1" style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-8);flex-wrap:wrap;margin-bottom:var(--space-10)">
-<div style="max-width:620px">
-<span style="display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-brand);margin-bottom:var(--space-3)">Our App Lineup</span>
-<h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-0.025em;font-weight:600;margin:0;text-wrap:balance">One platform.<br>Many apps.</h2>
+<div data-reveal="1" class="kb-section-head kb-section-head--split">
+<h2 class="kb-h2">Apps that come with the platform.</h2>
+<p class="kb-lede">Switch on the ones you need. They share the same jobs and customers, so turning on another later means nothing new to connect.</p>
 </div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4)">
+<div class="kb-grid-3">
 {% for app in productList %}
-<div data-reveal="1"{% if not loop.first %} data-delay="{{ loop.index0 * 80 }}"{% endif %}>{{ suiteCard(app.name, app.lineup, app.icon, app.color, app.url, "About " + app.name) }}</div>
+<div data-reveal="1"{% if not loop.first %} data-delay="{{ loop.index0 * 80 }}"{% endif %}>{{ suiteCard(app.name, app.lineup, app.icon, "var(--mark-" + app.slug + ")", app.url, "About " + app.name) }}</div>
 {% endfor %}
 </div>
 </div>
@@ -195,38 +100,35 @@ themeColor: "#DE4444"
 
 {% set howApps = [
   {
-    "key": "costing", "name": "Costing", "color": "#587A26", "subtle": "rgba(111,147,52,0.16)", "icon": "ph-fill ph-currency-dollar",
+    "key": "costing", "name": "Costing", "color": "#587A26", "subtle": "rgba(111,147,52,0.14)", "icon": "ph-fill ph-currency-dollar",
     "before": "Job ", "hlWord": "Costing", "hlIcon": "ph-fill ph-currency-dollar", "after": " that does itself.",
     "steps": [
-      { "num": "STEP 01", "title": "Connect Your Accounts", "icon": "ph ph-plugs-connected", "body": "Sign in to your CRM and supplier accounts once. Kickback pulls new invoices every day, and a full history sync clears the pile you're behind on." },
-      { "num": "STEP 02", "title": "Confirm the Matches", "icon": "ph ph-check-square", "body": "In the Invoice Inbox, invoices Auto-Match linked arrive with the job already set. The rest show the top three jobs and why each fits: P/O, job address, customer name. Press a number, then Enter." },
-      { "num": "STEP 03", "title": "Costs Land Where They Belong", "icon": "ph ph-database", "body": "Confirmed costs post to the job in your CRM, with the invoice PDF attached when the supplier sends one. Zero-cost items get flagged before they turn into a margin surprise." }
+      { "num": "Step 1", "title": "Connect Your Accounts", "icon": "ph ph-plugs-connected", "body": "Sign in to your CRM and supplier accounts once. Kickback pulls new invoices every day, and a full history sync clears the pile you're behind on." },
+      { "num": "Step 2", "title": "Confirm the Matches", "icon": "ph ph-check-square", "body": "In the Invoice Inbox, invoices Auto-Match linked arrive with the job already set. The rest show the top three jobs and why each fits: P/O, job address, customer name. Press a number, then Enter." },
+      { "num": "Step 3", "title": "Costs Land Where They Belong", "icon": "ph ph-database", "body": "Confirmed costs post to the job in your CRM, with the invoice PDF attached when the supplier sends one. Zero-cost items get flagged before they turn into a margin surprise." }
     ]
   },
   {
-    "key": "follow-up", "name": "Follow-Up", "color": "#336077", "subtle": "rgba(65,119,141,0.16)", "icon": "ph-fill ph-chats",
+    "key": "follow-up", "name": "Follow-Up", "color": "#336077", "subtle": "rgba(65,119,141,0.14)", "icon": "ph-fill ph-chats",
     "before": "Never miss a ", "hlWord": "Follow-Up", "hlIcon": "ph-fill ph-chats", "after": " again.",
     "steps": [
-      { "num": "STEP 01", "title": "Connect Your CRM", "icon": "ph ph-plugs-connected", "body": "Every open estimate your CRM hasn't closed enrolls on its own. No list to build, no exports to keep current." },
-      { "num": "STEP 02", "title": "Drafts Are Ready by Morning", "icon": "ph ph-moon-stars", "body": "Overnight, Kickback drafts each touch that's due in your voice, using the quote, your call recordings and photos from your Media Library." },
-      { "num": "STEP 03", "title": "You Approve Every Touch", "icon": "ph ph-paper-plane-tilt", "body": "Work the Outbox each morning. Emails go from your Gmail, texts from your phone, and each touch can be logged as a note on the estimate in your CRM." }
+      { "num": "Step 1", "title": "Connect Your CRM", "icon": "ph ph-plugs-connected", "body": "Every open estimate your CRM hasn't closed enrolls on its own. No list to build, no exports to keep current." },
+      { "num": "Step 2", "title": "Drafts Are Ready by Morning", "icon": "ph ph-moon-stars", "body": "Overnight, Kickback drafts each touch that's due in your voice, using the quote, your call recordings and photos from your Media Library." },
+      { "num": "Step 3", "title": "You Approve Every Touch", "icon": "ph ph-paper-plane-tilt", "body": "Work the Outbox each morning. Emails go from your Gmail, texts from your phone, and each touch can be logged as a note on the estimate in your CRM." }
     ]
   },
   {
-    "key": "warehouse", "name": "Warehouse", "color": "#4F5B6C", "subtle": "rgba(100,114,133,0.16)", "icon": "ph-fill ph-package",
+    "key": "warehouse", "name": "Warehouse", "color": "#4F5B6C", "subtle": "rgba(100,114,133,0.14)", "icon": "ph-fill ph-package",
     "before": "Every piece in the ", "hlWord": "Warehouse", "hlIcon": "ph-fill ph-package", "after": ", accounted for.",
     "steps": [
-      { "num": "STEP 01", "title": "Manifests Arrive First", "icon": "ph ph-truck", "body": "Supplier load sheets import before the truck docks. Every PO, bundle and piece is already on the receive screen, with nothing to retype." },
-      { "num": "STEP 02", "title": "Scan to Receive and Put Away", "icon": "ph ph-barcode", "body": "Scan each piece, or a whole bundle in one pass. Scan the rack, then the item, and floor staff move orders without a paper trail." },
-      { "num": "STEP 03", "title": "Orders Find Their Jobs", "icon": "ph ph-map-pin", "body": "Each order links to its job in your CRM by PO number. When every piece for a job is in, the job shows as ready to pull." }
+      { "num": "Step 1", "title": "Manifests Arrive First", "icon": "ph ph-truck", "body": "Supplier load sheets import before the truck docks. Every PO, bundle and piece is already on the receive screen, with nothing to retype." },
+      { "num": "Step 2", "title": "Scan to Receive and Put Away", "icon": "ph ph-barcode", "body": "Scan each piece, or a whole bundle in one pass. Scan the rack, then the item, and floor staff move orders without a paper trail." },
+      { "num": "Step 3", "title": "Orders Find Their Jobs", "icon": "ph ph-map-pin", "body": "Each order links to its job in your CRM by PO number. When every piece for a job is in, the job shows as ready to pull." }
     ]
   }
 ] %}
 {% set howCount = howApps | length %}
-<section id="how" class="kb-section" data-pad="1" style="background:var(--bg-surface);border-top:1px solid var(--border-subtle)">
-<div class="kb-container" style="margin-bottom:var(--space-8);text-align:center">
-<span data-reveal="1" data-how-eyebrow="1" style="display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:{{ howApps[0].color }};transition:color 180ms cubic-bezier(0.4,0,0.2,1)">How it works</span>
-</div>
+<section id="how" class="kb-section" data-pad="1" aria-label="How the apps work">
 {% for app in howApps %}
 {% set nextApp = howApps[(loop.index0 + 1) % howCount] %}
 <div class="how-panel" data-how-panel="{{ app.key }}" data-how-color="{{ app.color }}"{% if not loop.first %} hidden{% endif %} style="--fg-brand:{{ app.color }};--bg-brand-subtle:{{ app.subtle }}">
@@ -235,14 +137,14 @@ themeColor: "#DE4444"
 <button class="how-arrow" data-how-prev="1" aria-label="Previous app"><i class="ph ph-arrow-left"></i></button>
 <span class="how-side-spacer" aria-hidden="true"></span>
 </div>
-<h2 class="how-headline" style="font-family:var(--font-display);font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-0.025em;font-weight:600;color:var(--fg-1);text-wrap:balance">{% if app.hlWord %}{{ app.before }}{{ hWord(app.hlWord, app.hlIcon) }}{{ app.after }}{% else %}{{ app.heading }}{% endif %}</h2>
+<h2 class="how-headline kb-h2">{% if app.hlWord %}{{ app.before }}{{ hWord(app.hlWord, app.hlIcon) }}{{ app.after }}{% else %}{{ app.heading }}{% endif %}</h2>
 <div class="how-nav-side">
 <span class="how-next-icon" style="background:{{ nextApp.color }}" aria-hidden="true"><i class="{{ nextApp.icon }}"></i></span>
 <button class="how-arrow" data-how-next="1" aria-label="Next app: {{ nextApp.name }}"><i class="ph ph-arrow-right"></i></button>
 </div>
 </div>
 <div class="kb-container">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4)">
+<div class="kb-grid-3">
 {% for step in app.steps %}<div>{{ stepCard(step.num, step.title, step.body, step.icon) }}</div>{% endfor %}
 </div>
 </div>
@@ -250,65 +152,83 @@ themeColor: "#DE4444"
 {% endfor %}
 </section>
 
-<section id="pricing" class="kb-section" data-pad="1" style="border-top:1px solid var(--border-subtle)">
+<section id="pricing" class="kb-section" data-pad="1">
 <div class="kb-container">
-<div data-reveal="1" class="kb-section-head" style="max-width:680px">
-<span style="display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-brand);margin-bottom:var(--space-3)">Pricing</span>
-<h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-0.025em;font-weight:600;margin:0;text-wrap:balance">One platform fee.<br>Add the apps you need.</h2>
+<div data-reveal="1" class="kb-section-head kb-container--copy">
+<h2 class="kb-h2">One platform fee. Add the apps you need.</h2>
+<p class="kb-lede">{{ pricing.annualNote }}</p>
 </div>
-{% set teaserPoints = {
-  "costing": ["Invoice Inbox and Auto-Match", "Labor costing from payroll", "Data Integrity lists"],
-  "follow-up": ["A cadence for every unsold estimate", "Drafts written overnight in your voice", "Sends from your own Gmail and phone"],
-  "warehouse": ["Unlimited floor staff accounts", "Manifest import and scan receiving", "Job readiness and pick routes"]
-} %}
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4);align-items:start">
-{% for a in pricing.apps %}
-{%- set prod = products[a.slug] %}
-{%- set seatWord = a.seat if a.includedSeats == 1 else a.seats %}
-<div data-reveal="1"{% if not loop.first %} data-delay="{{ loop.index0 * 80 }}"{% endif %} style="height:100%">{{ pricingTier(prod.name, a.monthly | usd | replace("$", ""), [a.includedSeats + " " + seatWord + " included", (a.seatMonthly | usd) + " per extra " + a.seat + " a month"].concat(teaserPoints[a.slug]), "", prod.tagline) }}</div>
-{% endfor %}
-</div>
-<p data-reveal="1" style="font-size:15px;color:var(--fg-2);text-align:center;max-width:640px;margin:var(--space-8) auto 0;line-height:1.55">Every account adds the {{ pricing.platform.monthly | usd }}/mo platform fee, {{ pricing.platform.waiver | lower }}. {{ pricing.annualNote }}</p>
-<div data-reveal="1" style="display:flex;justify-content:center;gap:var(--space-3);margin-top:var(--space-6);flex-wrap:wrap">
+<div class="kb-glance" data-reveal="1" style="--app-color:var(--mark-platform)">
+<div class="kb-glance-lead">
+<h3>Kickback Platform</h3>
+<p class="kb-glance-price"><span>{{ pricing.platform.monthly | usd }}</span>/mo platform fee</p>
+<p class="kb-glance-note">{{ pricing.platform.waiver }}. Each app includes seats; add more any time.</p>
+<div class="kb-glance-ctas">
 {{ button("Book a Demo", demoUrl, "primary", "md") }}
 {{ button("See Full Pricing", "/pricing/", "secondary", "md") }}
 </div>
 </div>
+<ul class="kb-glance-apps" role="list">
+{% for a in pricing.apps %}
+{%- set prod = products[a.slug] %}
+<li><span class="kb-glance-app"><span class="kb-glance-dot" style="background:var(--mark-{{ a.slug }})" aria-hidden="true"></span>{{ prod.name }}</span><span class="kb-glance-amt">{{ a.monthly | usd }}/mo</span><span class="kb-glance-seats">{{ a.includedSeats }} {{ a.seat if a.includedSeats == 1 else a.seats }} included, {{ a.seatMonthly | usd }}/mo per extra {{ a.seat }}</span></li>
+{% endfor %}
+</ul>
+</div>
+</div>
 </section>
 
-<section id="faq" class="kb-section" data-pad="1" style="background:var(--bg-surface);border-top:1px solid var(--border-subtle)">
-<div class="kb-container kb-container--narrow">
-<div data-reveal="1" class="kb-section-head" style="margin-bottom:var(--space-10)">
-<span style="display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-brand);margin-bottom:var(--space-3)">Frequently Asked Questions</span>
-<h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-0.025em;font-weight:600;margin:0">The things owners ask first.</h2>
+<section id="labs" class="kb-section" data-pad="1">
+<div class="kb-container">
+<div class="kb-labs-band" data-reveal="1" style="--app-color:var(--mark-labs)">
+<div class="kb-labs-band-copy">
+<h2 class="kb-h2">Need something the apps don't do?</h2>
+<p class="kb-labs-band-lede">Kickback Labs builds it: on top of your platform, alongside it, or from scratch. Cost and build time grow as the work moves toward fully custom.</p>
+<p class="kb-labs-band-name"><span class="kb-labs-band-mark" aria-hidden="true"><i class="ph-fill ph-flask"></i></span><span><strong>{{ pricing.labs.name }}</strong>{{ pricing.labs.tagline }}</span></p>
+<div class="kb-labs-band-ctas">
+{{ button("Talk to Us", site.salesUrl, "secondary", "md") }}
+<a class="kb-arrow-link" href="{{ pricing.labs.url }}">About Kickback Labs <span aria-hidden="true">&rarr;</span></a>
 </div>
-{% set priceAnswer %}Every account pays a {{ pricing.platform.monthly | usd }}/mo platform fee, {{ pricing.platform.waiver | lower }}. {% for a in pricing.apps %}{{ products[a.slug].name }} is {{ a.monthly | usd }}/mo with {{ a.includedSeats }} {{ a.seat if a.includedSeats == 1 else a.seats }} included, plus {{ a.seatMonthly | usd }} a month for each extra {{ a.seat }}. {% endfor %}{{ pricing.annualNote }}{% endset %}
+</div>
+{% include "partials/labs-scale.njk" %}
+</div>
+</div>
+</section>
+
+<section id="faq" class="kb-section" data-pad="1">
+<div class="kb-container kb-container--narrow">
+<div data-reveal="1" class="kb-section-head">
+<h2 class="kb-h2">The things owners ask first.</h2>
+</div>
+{% set priceAnswer %}Every platform account pays a {{ pricing.platform.monthly | usd }}/mo platform fee, {{ pricing.platform.waiver | lower }}. {% for a in pricing.apps %}{{ products[a.slug].name }} is {{ a.monthly | usd }}/mo with {{ a.includedSeats }} {{ a.seat if a.includedSeats == 1 else a.seats }} included, plus {{ a.seatMonthly | usd }} a month for each extra {{ a.seat }}. {% endfor %}{{ pricing.annualNote }}{% endset %}
+{% set labsAnswer %}Yes, through Kickback Labs. We build on top of the platform, alongside it, or from scratch, and cost and build time grow along that scale: from {% for m in pricing.labs.milestones %}{{ m.from | usd }} {{ m.name | lower }}{% if loop.revindex == 2 %}, to {% elif not loop.last %}, {% endif %}{% endfor %}. Ongoing maintenance is quoted with the project.{% endset %}
 {% set faqs = [
-  { "id": "account", "q": "How do I get an account?", "a": "Book a demo. Our team sets up every Kickback account: we create your organization, invite you as the owner, and connect your CRM and supplier accounts with you on the call." },
+  { "id": "account", "q": "How do I get an account?", "a": "Book a demo. Our team sets up every Kickback account: we create your organization, invite you as the owner, and connect your CRM and supplier accounts with you on the call. After that, it's yours to run." },
   { "id": "price", "q": "What does it cost?", "a": priceAnswer | trim },
+  { "id": "labs", "q": "Can you build something the apps don't do?", "a": labsAnswer | trim },
   { "id": "crm", "q": "Which CRM do you work with?", "a": "Your CRM stays the source of truth. We connect to it, we don't replace it. Tell us which one you use on a demo call and we'll show you what works with it today." },
   { "id": "behind", "q": "We're months behind on job costing. Is that a problem?", "a": "It's the normal case. We backfill the pile during onboarding — get caught up in under an hour, or your first month is free." },
   { "id": "autopost", "q": "Does the AI post things without me?", "a": "Nothing goes to a customer without your approval. Follow-Up drafts each message and you send it. In Costing, Auto-Match links an invoice to its job only when the match is clear, and a person confirms the cost lines before they're written to your CRM." },
+  { "id": "private", "q": "Can you build something that keeps our data in our office?", "a": "Yes. Through Kickback Labs we install and manage a private AI server on your own network, so your documents and data never leave it. It's made for firms with strict data rules, like law and healthcare." },
   { "id": "leave", "q": "What happens to my data if we leave?", "a": "Costs live in your CRM, not ours. That's the point of writing back. Export the raw invoice records any time, and we delete on request." }
 ] %}
 {% include "partials/faq-list.njk" %}
 </div>
 </section>
 
-<section id="demo" class="kb-section kb-section--compact" style="border-top:1px solid var(--border-subtle)">
+<section id="demo" class="kb-section kb-section--compact">
 <div class="kb-container">
-<div data-reveal="1" style="position:relative;overflow:hidden;background:var(--kb-panel);border-radius:4px;padding:clamp(var(--space-8),5vw,var(--space-14))">
+<div data-reveal="1" class="kb-cta-band">
 <div class="ks-grain" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"></div>
-<div data-cta-band="1" style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--space-8);align-items:end">
+<div data-cta-band="1" class="kb-cta-band-grid">
 <div>
-<div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--stone-400);margin-bottom:12px">Risk-free catch-up offer</div>
-<h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,40px);letter-spacing:-0.025em;font-weight:600;color:#fff;margin:0;line-height:1.12;text-wrap:balance">More than a month behind on job costing?</h2>
-<p style="font-size:16px;color:var(--stone-300);margin:14px 0 0;max-width:600px;line-height:1.55">Book a 20-minute demo. We'll connect your accounts on the call and get you caught up in under an hour — or your first month is free.</p>
+<h2>More than a month behind on job costing?</h2>
+<p>Book a 20-minute demo. We'll connect your accounts on the call and get you caught up in under an hour — or your first month is free.</p>
 </div>
-<div style="display:flex;flex-direction:column;gap:10px">
+<div class="kb-cta-band-actions">
 {{ button("Book a Demo", demoUrl, "primary", "lg", true) }}
-{{ button("See Pricing", "#pricing", "secondary", "lg", true, "background:transparent;color:var(--stone-100);border-color:rgba(255,255,255,0.22)") }}
-<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--stone-400);margin-top:2px;letter-spacing:0.04em">Still behind after onboarding? First month free.</div>
+{{ button("Talk to Us About Custom Work", site.salesUrl, "secondary", "lg", true, "background:transparent;color:var(--stone-100);box-shadow:0 0 0 1px rgba(255,255,255,0.22)") }}
+<p class="kb-cta-band-note">Still behind after onboarding? First month free.</p>
 </div>
 </div>
 </div>

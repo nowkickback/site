@@ -1,7 +1,7 @@
 {
   "name": "Kickback",
   "url": "https://nowkickback.com",
-  "cssVersion": "20261026-shipped-apps",
+  "cssVersion": "20261209-three-verticals",
   "themeColorDefault": "#DE4444",
   "signInUrl": "https://platform.nowkickback.com/users/sign_in",
   "demoUrl": "https://platform.nowkickback.com/demo",
@@ -71,16 +71,23 @@
       "href": "/terms/"
     }
   ],
+  "platformOverview": {
+    "name": "Platform Overview",
+    "tagline": "One login and one set of connections for every app.",
+    "url": "/platform/",
+    "icon": "ph-fill ph-squares-four",
+    "color": "var(--mark-platform)"
+  },
   "nav": [
     {
-      "label": "Apps",
-      "key": "apps",
-      "menu": "apps"
+      "label": "Platform",
+      "key": "platform",
+      "menu": "platform"
     },
     {
-      "label": "Platform",
-      "href": "/platform/",
-      "key": "platform"
+      "label": "Labs",
+      "href": "/labs/",
+      "key": "labs"
     },
     {
       "label": "Pricing",

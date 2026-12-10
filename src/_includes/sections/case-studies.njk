@@ -1,0 +1,28 @@
+{# Past projects. Items are { icon, title, client, body, tags[] }; clients stay
+   anonymous unless they've approved being named. #}
+{% set s = section %}
+<section class="section section-ruled" id="{{ s.id or 'work' }}">
+  <div class="container">
+    {% set reveal = true %}
+    {% include "partials/section-head.njk" %}
+    <div class="case-grid reveal-group">
+      {% for item in s.items %}
+      <article class="case-card reveal">
+        <div class="case-head">
+          <span class="case-mark" aria-hidden="true"><i class="{{ item.icon }}"></i></span>
+          <div>
+            <h3 class="case-title">{{ item.title }}</h3>
+            <p class="case-client">{{ item.client }}</p>
+          </div>
+        </div>
+        <p class="case-body">{{ item.body }}</p>
+        {% if item.tags %}
+        <ul class="case-tags" role="list">
+          {% for tag in item.tags %}<li>{{ tag }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,88 @@
+{
+  "seo": {
+    "title": "Kickback Labs — Your Vision, Our Expertise",
+    "description": "Custom software from the team behind the Kickback Platform: built on top of it, alongside it, or from scratch, on a sliding scale of cost and build time.",
+    "ogTitle": "Kickback Labs — Your Vision, Our Expertise",
+    "ogDescription": "Custom software built on top of the Kickback Platform, alongside it, or from scratch."
+  },
+  "hero": {
+    "headlineHtml": "Your vision. <em>Our expertise.</em>",
+    "lede": "Kickback Labs builds what the apps don't: add-ons on top of your platform, tools that work alongside it, or software built from scratch. Same team that built the platform.",
+    "secondaryCta": { "label": "See the Scale ↓", "href": "#scale" },
+    "shot": "labs-dashboard"
+  },
+  "scale": {
+    "id": "scale",
+    "title": "One Team, a Sliding Scale",
+    "lede": "The closer the work sits to your platform, the faster and cheaper it is to build. We'll tell you where your idea lands."
+  },
+  "what": {
+    "type": "features",
+    "id": "what",
+    "title": "What We Build",
+    "lede": "Anything the apps don't do, anywhere on the scale. Here are the shapes it usually takes.",
+    "items": [
+      { "icon": "ph ph-chart-line-up", "title": "Dashboards and Business Intelligence", "body": "Every number from your accounting, bank, CRM and phones on one screen, and every figure opens the rows behind it." },
+      { "icon": "ph ph-wrench", "title": "Internal Tools", "body": "The app your team keeps asking for, built around how you actually work, with the logins and roles you need." },
+      { "icon": "ph ph-plugs-connected", "title": "AI Connected to Your Systems", "body": "Give the AI tools your team already uses a safe, controlled way into your own data and software. We build and run the MCP servers that make it work." },
+      { "icon": "ph ph-lock-key", "title": "Private On-Site AI", "body": "An AI assistant on hardware we install and manage in your office. Your documents and data never leave your network." },
+      { "icon": "ph ph-database", "title": "Data Hubs and APIs", "body": "Pull records from every system you run into one clean store, with an API your other tools can read from." },
+      { "icon": "ph ph-lightbulb", "title": "Anything Else", "body": "If software could make the business run better, tell us about it. That's the job." }
+    ]
+  },
+  "privateAi": {
+    "type": "split",
+    "id": "private-ai",
+    "title": "Private AI for Work That Can't Leave the Building",
+    "body": "Law firms, medical practices and other regulated businesses can't send client files to a public AI service. We install an AI server on your network, connect it to your documents, and manage it for you. Your team gets the help. Your data stays put.",
+    "bullets": [
+      { "title": "We Install the Hardware", "text": "A server in your office, set up and connected by our team." },
+      { "title": "Nothing Leaves Your Network", "text": "Documents, questions and answers stay on your equipment." },
+      { "title": "Connected to Your Files", "text": "It works from the folders and systems your team already uses." },
+      { "title": "We Keep It Running", "text": "Updates, monitoring and fixes are part of your ongoing maintenance." }
+    ],
+    "shot": "labs-private-ai"
+  },
+  "work": {
+    "id": "work",
+    "title": "Work We've Done",
+    "lede": "Two recent projects, with our clients' names left out.",
+    "items": [
+      {
+        "icon": "ph ph-chart-pie-slice",
+        "title": "Business Intelligence Portal",
+        "client": "A multi-location painting company",
+        "body": "One portal for the owner and the call center. It pulls from accounting, bank feeds, the CRM, recorded calls, email and spreadsheets, and every figure on the dashboard opens the rows behind it. Six AI assistants answer the team's questions in Slack.",
+        "tags": ["Owner dashboard", "Call-center command center", "Commissions and payouts", "Six Slack assistants"]
+      },
+      {
+        "icon": "ph ph-database",
+        "title": "CRM Data Hub",
+        "client": "A group of home-improvement businesses",
+        "body": "Contacts, jobs, appointments and more sync from two different CRMs into one normalized store. Live sync progress, a data explorer for checking any record, and an API the group's other apps read from.",
+        "tags": ["Two CRMs, one store", "Incremental sync", "Data explorer", "REST API"]
+      }
+    ]
+  },
+  "how": {
+    "type": "steps",
+    "id": "how",
+    "title": "How a Labs Project Works",
+    "items": [
+      { "num": "Step 1", "icon": "ph ph-magnifying-glass", "title": "We Learn the Business", "body": "We sit with the people who'll use it, map the systems involved, and write down the rules the software has to follow." },
+      { "num": "Step 2", "icon": "ph ph-hammer", "title": "We Build and Install It", "body": "We build it on top of your platform, alongside it, or from scratch, connect it to your systems, and set it up wherever it needs to run, including on hardware in your office." },
+      { "num": "Step 3", "icon": "ph ph-lifebuoy", "title": "We Keep It Running", "body": "Every Labs project comes with ongoing maintenance, so updates and fixes are covered after launch." }
+    ]
+  },
+  "faq": [
+    { "id": "need-platform", "q": "Do we need the Kickback Platform?", "a": "Only for work built on top of it or alongside it. Fully custom projects stand on their own." },
+    { "id": "industries", "q": "Which industries do you work with?", "a": "Any. Work on top of the platform is for Kickback customers. Alongside and fully custom projects can serve any business, especially fields with strict data rules, like law and healthcare." },
+    { "id": "on-site", "q": "Can it run entirely in our office?", "a": "Yes. We install and manage a private AI server on your network, so your documents and data never leave it." },
+    { "id": "maintenance", "q": "Who maintains it after launch?", "a": "We do. Every Labs project comes with ongoing maintenance for a recurring fee, quoted up front with the project." }
+  ],
+  "cta": {
+    "id": "talk",
+    "title": "Have Something Bigger in Mind?",
+    "body": "Tell us what you're trying to fix. We'll tell you straight where it sits on the scale, or whether the platform already does it."
+  }
+}

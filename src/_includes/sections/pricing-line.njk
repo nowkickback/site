@@ -1,7 +1,7 @@
 {# One-line price for the current product, read from src/_data/pricing.json. #}
 {% set s = section %}
 {% set price = pricing.apps | findBy("slug", product.slug) %}
-<section class="section section-sm section-tinted section-ruled" id="{{ s.id or 'pricing' }}">
+<section class="section section-sm" id="{{ s.id or 'pricing' }}">
   <div class="container">
     <div class="pricing-line reveal">
       <div class="pricing-line-copy">

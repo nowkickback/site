@@ -5,7 +5,7 @@
   "tagline": "Every dollar in its place.",
   "lineup": "Supplier invoices arrive on their own and get matched to the job. Confirm with one keystroke and the cost posts to your CRM before your coffee's cold.",
   "themeColor": "#6F9334",
-  "color": "var(--moss-500)",
+  "color": "var(--mark-costing)",
   "icon": "ph-fill ph-currency-dollar",
   "url": "/costing/",
   "order": 1,
@@ -42,7 +42,6 @@
     {
       "type": "steps",
       "id": "how",
-      "eyebrow": "HOW COSTING WORKS",
       "title": "Invoice to Job Cost",
       "titleClass": "ks-display",
       "lede": "Connect your CRM and your supplier accounts once. After that, every invoice goes through the same three steps.",
@@ -73,7 +72,6 @@
       "items": [
         {
           "id": "supplier-invoices",
-          "eyebrow": "SUPPLIER CONNECTIONS",
           "title": "Invoices Come In by Themselves",
           "body": "Connect each supplier account once. Every day Costing signs in, pulls the new invoices and grabs the PDF where the supplier has one. Nobody has to log into portals or dig through email to find them.",
           "bullets": [
@@ -86,7 +84,6 @@
         },
         {
           "id": "auto-match",
-          "eyebrow": "AUTO-MATCH",
           "title": "Auto-Match",
           "bodyHtml": "Auto-Match compares every new invoice with the jobs opened around its date. When the PO matches a job number, or one job is a clear fit, it links the invoice to that job on its own. Close calls wait in the Invoice Inbox, which runs on the keyboard: <kbd>J</kbd> and <kbd>K</kbd> move through the queue, <kbd>1</kbd> to <kbd>3</kbd> pick a job, <kbd>Enter</kbd> confirms, <kbd>S</kbd> searches, and <kbd>O</kbd> or <kbd>I</kbd> marks an invoice overhead or ignored.",
           "bullets": [
@@ -98,7 +95,6 @@
         },
         {
           "id": "labor",
-          "eyebrow": "LABOR",
           "title": "Labor Costing From Payroll",
           "body": "Connect Gusto and payroll payments come in every day, or upload a payments report exported from Gusto. Open a payment, split it across the jobs it covered by dollar amount, and each share posts to that job in your CRM as a labor line.",
           "bullets": [
@@ -110,7 +106,6 @@
         },
         {
           "id": "data-integrity",
-          "eyebrow": "DATA INTEGRITY",
           "title": "Data Integrity",
           "body": "Costing also checks the cost lines already on your jobs and sorts the problems into three lists. Delete a line in Kickback and it's gone from your CRM too.",
           "bullets": [
@@ -125,7 +120,6 @@
     {
       "type": "automation",
       "id": "automation",
-      "eyebrow": "WHO DOES WHAT",
       "title": "Automatic vs. You Confirm",
       "lede": "Auto-Match decides which job an invoice belongs to. A person decides what changes the costs on that job.",
       "automatic": {
@@ -156,7 +150,6 @@
     {
       "type": "other-apps",
       "id": "other-apps",
-      "eyebrow": "ONE PLATFORM",
       "title": "Works With Your Other Apps",
       "lede": "Costing shares its CRM and supplier connections with the rest of Kickback, so you connect each account once.",
       "items": [
@@ -173,7 +166,6 @@
     {
       "type": "faq",
       "id": "faq",
-      "eyebrow": "FAQ",
       "title": "Questions About Costing",
       "items": [
         {
@@ -210,7 +202,6 @@
     {
       "type": "cta",
       "id": "demo",
-      "kicker": "BOOK A DEMO",
       "title": "Get Supplier Invoices Off Your Desk",
       "body": "We'll walk you through Costing, from connecting your suppliers to clearing the Invoice Inbox."
     }

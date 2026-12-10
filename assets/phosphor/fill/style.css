@@ -64,6 +64,9 @@
 .ph-fill.ph-briefcase:before {
   content: "\e0ee";
 }
+.ph-fill.ph-buildings:before {
+  content: "\e102";
+}
 .ph-fill.ph-calendar:before {
   content: "\e108";
 }
@@ -79,6 +82,18 @@
 .ph-fill.ph-caret-right:before {
   content: "\e13a";
 }
+.ph-fill.ph-caret-up-down:before {
+  content: "\e140";
+}
+.ph-fill.ph-chart-bar:before {
+  content: "\e150";
+}
+.ph-fill.ph-chart-line-up:before {
+  content: "\e156";
+}
+.ph-fill.ph-chart-pie-slice:before {
+  content: "\e15a";
+}
 .ph-fill.ph-chat-circle-text:before {
   content: "\e16e";
 }
@@ -93,6 +108,9 @@
 }
 .ph-fill.ph-check-square:before {
   content: "\e186";
+}
+.ph-fill.ph-checks:before {
+  content: "\e53a";
 }
 .ph-fill.ph-circle-dashed:before {
   content: "\e602";
@@ -115,6 +133,9 @@
 .ph-fill.ph-copyright:before {
   content: "\e54a";
 }
+.ph-fill.ph-cpu:before {
+  content: "\e610";
+}
 .ph-fill.ph-credit-card:before {
   content: "\e1d2";
 }
@@ -133,11 +154,20 @@
 .ph-fill.ph-facebook-logo:before {
   content: "\e226";
 }
+.ph-fill.ph-files:before {
+  content: "\e710";
+}
 .ph-fill.ph-fingerprint:before {
   content: "\e23e";
 }
+.ph-fill.ph-flask:before {
+  content: "\e79e";
+}
 .ph-fill.ph-funnel:before {
   content: "\e266";
+}
+.ph-fill.ph-funnel-simple:before {
+  content: "\e268";
 }
 .ph-fill.ph-gauge:before {
   content: "\e628";
@@ -148,8 +178,14 @@
 .ph-fill.ph-gear-six:before {
   content: "\e272";
 }
+.ph-fill.ph-globe-simple:before {
+  content: "\e28e";
+}
 .ph-fill.ph-google-logo:before {
   content: "\e292";
+}
+.ph-fill.ph-hammer:before {
+  content: "\e80e";
 }
 .ph-fill.ph-hand-coins:before {
   content: "\ea8c";
@@ -187,6 +223,9 @@
 .ph-fill.ph-lifebuoy:before {
   content: "\e63a";
 }
+.ph-fill.ph-lightbulb:before {
+  content: "\e2dc";
+}
 .ph-fill.ph-lightning:before {
   content: "\e2de";
 }
@@ -195,6 +234,9 @@
 }
 .ph-fill.ph-list:before {
   content: "\e2f0";
+}
+.ph-fill.ph-lock-key:before {
+  content: "\e2fe";
 }
 .ph-fill.ph-magic-wand:before {
   content: "\e6b6";
@@ -244,6 +286,12 @@
 .ph-fill.ph-plugs-connected:before {
   content: "\eb5a";
 }
+.ph-fill.ph-plus:before {
+  content: "\e3d4";
+}
+.ph-fill.ph-prohibit:before {
+  content: "\e3de";
+}
 .ph-fill.ph-question:before {
   content: "\e3e8";
 }
@@ -256,11 +304,20 @@
 .ph-fill.ph-scan:before {
   content: "\ebb6";
 }
+.ph-fill.ph-screencast:before {
+  content: "\e404";
+}
+.ph-fill.ph-sidebar-simple:before {
+  content: "\ec24";
+}
 .ph-fill.ph-sign-in:before {
   content: "\e428";
 }
 .ph-fill.ph-sparkle:before {
   content: "\e6a2";
+}
+.ph-fill.ph-squares-four:before {
+  content: "\e464";
 }
 .ph-fill.ph-stack:before {
   content: "\e466";
@@ -280,6 +337,9 @@
 .ph-fill.ph-tray-arrow-up:before {
   content: "\ee52";
 }
+.ph-fill.ph-trend-up:before {
+  content: "\e4ae";
+}
 .ph-fill.ph-trophy:before {
   content: "\e67e";
 }
@@ -288,6 +348,12 @@
 }
 .ph-fill.ph-upload-simple:before {
   content: "\e4c0";
+}
+.ph-fill.ph-user:before {
+  content: "\e4c2";
+}
+.ph-fill.ph-user-plus:before {
+  content: "\e4d0";
 }
 .ph-fill.ph-users:before {
   content: "\e4d6";
@@ -309,6 +375,9 @@
 }
 .ph-fill.ph-windows-logo:before {
   content: "\e692";
+}
+.ph-fill.ph-wrench:before {
+  content: "\e5d4";
 }
 .ph-fill.ph-x:before {
   content: "\e4f6";

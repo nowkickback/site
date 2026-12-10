@@ -1,6 +1,6 @@
 {#- Warehouse desk dashboard (costr app/views/warehouse/dashboard/show.html.erb).
     Sample data only. -#}
-<div class="shot reveal" role="img" aria-label="Warehouse dashboard: jobs ready to schedule, open shipments, consumables to reorder and material by status">
+<div class="shot reveal pf-shot" role="img" aria-label="Warehouse dashboard: jobs ready to schedule, open shipments, consumables to reorder and material by status">
   <div class="shot-frame" aria-hidden="true">
     <div class="shot-topbar">
       <div class="shot-traffic">
@@ -11,62 +11,72 @@
       <div class="shot-url">platform.nowkickback.com/warehouse</div>
       <div></div>
     </div>
-    <div class="shot-body">
+    <div class="pf-app">
 
-      <div class="shot-sidebar">
-        <div class="wh-org"><span class="wh-org-mark"><i class="ph-fill ph-package"></i></span>Ridgeline Exteriors</div>
-        <div class="shot-side-item"><i class="ph ph-magnifying-glass"></i>Search</div>
-        <div class="shot-side-item shot-side-active"><i class="ph ph-gauge"></i>Dashboard</div>
-        <div class="shot-side-item"><i class="ph ph-briefcase"></i>Jobs</div>
-        <div class="shot-side-section">Inventory</div>
-        <div class="shot-side-item"><i class="ph ph-truck"></i>Shipments</div>
-        <div class="shot-side-item"><i class="ph ph-scan"></i>Articles</div>
-        <div class="shot-side-item"><i class="ph ph-stack"></i>Consumables</div>
-        <div class="shot-side-section">Manage</div>
-        <div class="shot-side-item"><i class="ph ph-map-pin"></i>Locations</div>
-        <div class="shot-side-item"><i class="ph ph-map-trifold"></i>Floor Plans</div>
-        <div class="shot-side-item"><i class="ph ph-upload-simple"></i>Manifests</div>
-        <div class="shot-side-item"><i class="ph ph-ruler"></i>Usage Rates</div>
-        <div class="shot-side-item"><i class="ph ph-gear"></i>Settings</div>
-      </div>
+      <aside class="pf-side kb-glass">
+        <div class="pf-switcher">
+          <span class="pf-mark pf-mark-warehouse"><i class="ph-fill ph-package"></i></span>
+          <span class="pf-who"><b>Warehouse</b><span>Ridgeline Exteriors</span></span>
+          <i class="ph ph-caret-up-down"></i>
+        </div>
+        <div class="pf-search"><i class="ph ph-magnifying-glass"></i><span>Search</span><span class="pf-kbd">⌘K</span></div>
+        <div class="pf-row is-current"><i class="ph-fill ph-gauge"></i>Dashboard</div>
+        <div class="pf-row"><i class="ph ph-briefcase"></i>Jobs</div>
+        <div class="pf-group">Inventory</div>
+        <div class="pf-row"><i class="ph ph-truck"></i>Shipments</div>
+        <div class="pf-row"><i class="ph ph-scan"></i>Articles</div>
+        <div class="pf-row"><i class="ph ph-stack"></i>Consumables</div>
+        <div class="pf-group">Manage</div>
+        <div class="pf-row"><i class="ph ph-map-pin"></i>Locations</div>
+        <div class="pf-row"><i class="ph ph-map-trifold"></i>Floor Plans</div>
+        <div class="pf-row"><i class="ph ph-upload-simple"></i>Manifests</div>
+        <div class="pf-row"><i class="ph ph-ruler"></i>Usage Rates</div>
+        <div class="pf-row"><i class="ph ph-gear"></i>Settings</div>
+      </aside>
 
-      <div class="wh-main">
-        <div class="wh-title">Dashboard</div>
+      <div class="pf-main">
+        <div class="pf-toolbar">
+          <div class="pf-crumb kb-glass"><span class="pf-icon"><i class="ph ph-sidebar-simple"></i></span><span class="pf-crumb-app">Warehouse</span><i class="ph ph-caret-right"></i><b>Dashboard</b></div>
+          <span class="pf-spacer"></span>
+          <div class="pf-iconbar kb-glass pf-hide-sm"><span class="pf-icon"><i class="ph ph-barcode"></i></span><span class="pf-icon"><i class="ph ph-screencast"></i></span></div>
+          <span class="pf-prominent"><i class="ph ph-truck"></i><span class="pf-prominent-label">Receive</span><span class="pf-prominent-n">3</span></span>
+        </div>
 
         <div class="wh-stats">
-          <div class="wh-card wh-stat"><div><div class="wh-meta">Ready to schedule</div><div class="wh-stat-value">4</div></div><i class="ph ph-package"></i></div>
-          <div class="wh-card wh-stat"><div><div class="wh-meta">Open shipments</div><div class="wh-stat-value">3</div></div><i class="ph ph-truck"></i></div>
-          <div class="wh-card wh-stat"><div><div class="wh-meta">To reorder</div><div class="wh-stat-value">2</div></div><i class="ph ph-stack"></i></div>
-          <div class="wh-card wh-stat"><div><div class="wh-meta">Short</div><div class="wh-stat-value">1</div></div><i class="ph ph-warning"></i></div>
-          <div class="wh-card wh-stat"><div><div class="wh-meta">Demand gaps</div><div class="wh-stat-value">3</div></div><i class="ph ph-question"></i></div>
+          <div class="wh-card wh-stat"><div class="wh-stat-label"><i class="ph ph-package"></i>Ready to schedule</div><div class="wh-stat-value">4</div></div>
+          <div class="wh-card wh-stat"><div class="wh-stat-label"><i class="ph ph-truck"></i>Open shipments</div><div class="wh-stat-value">3</div></div>
+          <div class="wh-card wh-stat"><div class="wh-stat-label"><i class="ph ph-stack"></i>To reorder</div><div class="wh-stat-value">2</div></div>
+          <div class="wh-card wh-stat"><div class="wh-stat-label"><i class="ph ph-warning"></i>Short</div><div class="wh-stat-value">1</div></div>
+          <div class="wh-card wh-stat"><div class="wh-stat-label"><i class="ph ph-question"></i>Demand gaps</div><div class="wh-stat-value">3</div></div>
         </div>
 
         <div class="wh-card">
           <div class="wh-card-head">
             <span class="wh-card-title">Material by status</span>
-            <span class="wh-btn wh-btn-sm">All 214 articles</span>
+            <span class="wh-btn">All 214 articles</span>
           </div>
-          <div class="wh-status-row">
-            <span class="wh-badge">48 Expected</span>
-            <span class="wh-badge wh-badge-success">117 Received</span>
-            <span class="wh-badge wh-badge-info">22 Scheduled</span>
-            <span class="wh-badge wh-badge-brand">11 Staged</span>
-            <span class="wh-badge wh-badge-warning">16 Out for Install</span>
-          </div>
+          <div class="wh-segbar"><span class="wh-c-expected" style="width:22.4%"></span><span class="wh-c-received" style="width:54.7%"></span><span class="wh-c-scheduled" style="width:10.3%"></span><span class="wh-c-staged" style="width:5.1%"></span><span class="wh-c-install" style="width:7.5%"></span></div>
+          <ul class="wh-legend">
+            <li class="wh-c-expected"><b>48</b>Expected</li>
+            <li class="wh-c-received"><b>117</b>Received</li>
+            <li class="wh-c-scheduled"><b>22</b>Scheduled</li>
+            <li class="wh-c-staged"><b>11</b>Staged</li>
+            <li class="wh-c-install"><b>16</b>Out for Install</li>
+          </ul>
         </div>
 
         <div class="wh-dash-tables">
           <div class="wh-card wh-card-flush">
             <div class="wh-card-head">
               <span class="wh-card-title">Ready to schedule</span>
-              <span class="wh-filter wh-hide-sm"><span class="wh-filter-on">All<span class="wh-num">4</span></span><span>Installer<span class="wh-num">3</span></span><span>Service<span class="wh-num">1</span></span></span>
+              <span class="pf-seg wh-hide-sm"><span class="is-on">All<span class="pf-seg-n">4</span></span><span>Installer<span class="pf-seg-n">3</span></span><span>Service<span class="pf-seg-n">1</span></span></span>
             </div>
             <table class="wh-table">
               <thead><tr><th>Customer</th><th class="wh-hide-sm">Job</th><th>Service</th></tr></thead>
               <tbody>
-                <tr><td>Dana Whitfield<div class="wh-cell-sub">118 Laurel Ct</div></td><td class="wh-num wh-hide-sm">J-20418</td><td>Installer</td></tr>
-                <tr><td>Marcus Ortega<div class="wh-cell-sub">42 Birch Hollow Rd</div></td><td class="wh-num wh-hide-sm">J-20431</td><td>Installer</td></tr>
-                <tr><td>Priya Raman<div class="wh-cell-sub">9 Quarry Ln</div></td><td class="wh-num wh-hide-sm">J-20377</td><td>Service</td></tr>
+                <tr><td><div class="wh-cell-name">Dana Whitfield</div><div class="wh-cell-sub">118 Laurel Ct</div></td><td class="wh-code wh-hide-sm">J-20418</td><td>Installer</td></tr>
+                <tr><td><div class="wh-cell-name">Marcus Ortega</div><div class="wh-cell-sub">42 Birch Hollow Rd</div></td><td class="wh-code wh-hide-sm">J-20431</td><td>Installer</td></tr>
+                <tr><td><div class="wh-cell-name">Priya Raman</div><div class="wh-cell-sub">9 Quarry Ln</div></td><td class="wh-code wh-hide-sm">J-20377</td><td>Service</td></tr>
               </tbody>
             </table>
           </div>
@@ -74,14 +84,14 @@
           <div class="wh-card wh-card-flush">
             <div class="wh-card-head">
               <span class="wh-card-title">Open Shipments</span>
-              <span class="wh-btn wh-btn-sm wh-hide-sm">View shipments</span>
+              <span class="wh-btn wh-hide-sm">View shipments</span>
             </div>
             <table class="wh-table">
               <thead><tr><th>BOL</th><th class="wh-hide-sm">Vendor</th><th>Status</th><th></th></tr></thead>
               <tbody>
-                <tr><td class="wh-num">884301</td><td class="wh-hide-sm wh-nowrap">MI Windows and Doors</td><td><span class="wh-badge wh-badge-warning">Arrived</span></td><td class="wh-right"><span class="wh-btn wh-btn-sm">Receive</span></td></tr>
-                <tr><td class="wh-num">AM-2026-10-26</td><td class="wh-hide-sm wh-nowrap">Associated Materials</td><td><span class="wh-badge">Shipped</span></td><td class="wh-right"><span class="wh-btn wh-btn-sm">Receive</span></td></tr>
-                <tr><td class="wh-num">WC-2026-10-28</td><td class="wh-hide-sm wh-nowrap">Wincore</td><td><span class="wh-badge">Shipped</span></td><td class="wh-right"><span class="wh-btn wh-btn-sm">Receive</span></td></tr>
+                <tr><td class="wh-code">884301</td><td class="wh-hide-sm wh-nowrap">MI Windows and Doors</td><td><span class="wh-badge wh-badge-warning">Arrived</span></td><td class="wh-right"><span class="wh-btn">Receive</span></td></tr>
+                <tr><td class="wh-code">AM-2026-10-26</td><td class="wh-hide-sm wh-nowrap">Associated Materials</td><td><span class="wh-badge">Shipped</span></td><td class="wh-right"><span class="wh-btn">Receive</span></td></tr>
+                <tr><td class="wh-code">WC-2026-10-28</td><td class="wh-hide-sm wh-nowrap">Wincore</td><td><span class="wh-badge">Shipped</span></td><td class="wh-right"><span class="wh-btn">Receive</span></td></tr>
               </tbody>
             </table>
           </div>

@@ -6,10 +6,7 @@
   { label: "See How It Works ↓", href: "#how", style: "secondary" }
 ] %}
 <section class="hero hero-{{ h.variant or 'product' }}" id="top">
-  <div class="ks-dotgrid hero-bg" aria-hidden="true"></div>
   <div class="container hero-inner reveal-group">
-    {% if h.eyebrow %}<div class="ks-eyebrow hero-eyebrow reveal">{{ h.eyebrow }}</div>{% endif %}
-
     <h1 class="hero-headline reveal">{{ h.headlineHtml | safe }}</h1>
 
     {% if h.ledeHtml %}

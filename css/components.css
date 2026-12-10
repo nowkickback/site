@@ -1,8 +1,25 @@
 /* ==========================================================================
    Kickback — shared components
-   Buttons, inputs, cards, badges, kbd, dividers, alerts
+   Buttons, glass material, inputs, cards, badges, kbd, dividers.
    Consumes tokens from tokens.css.
    ========================================================================== */
+
+/* Glass material — the navigation and control layer only (nav bar, menus,
+   toolbars inside product shots). Cards, tables and lists stay solid. */
+.kb-glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-edge), var(--glass-lift);
+}
+.kb-glass--strong { background: var(--glass-strong); }
+@media (prefers-reduced-transparency: reduce) {
+  .kb-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--bg-surface);
+  }
+}
 
 /* Buttons */
 .ks-btn {
@@ -18,40 +35,43 @@
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.005em;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none;
   max-width: 100%;
   transition: background-color 150ms var(--ease-out),
               border-color 150ms var(--ease-out),
-              box-shadow 150ms var(--ease-out);
+              box-shadow 150ms var(--ease-out),
+              transform 200ms var(--ease-out),
+              filter 200ms var(--ease-out);
   user-select: none;
   white-space: nowrap;
 }
 .ks-btn:focus-visible {
-  outline: none;
-  box-shadow: var(--ring-focus);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
+.ks-btn:active { transform: scale(0.97); }
 .ks-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.ks-btn-sm { min-height: 44px; height: 44px; padding: 0 var(--space-3); font-size: var(--text-xs); }
-.ks-btn-lg { min-height: 44px; height: 44px; padding: 0 var(--space-5); font-size: var(--text-base); }
+.ks-btn-sm { min-height: 44px; height: 44px; padding: 0 var(--space-4); font-size: var(--text-sm); }
+.ks-btn-lg { min-height: 44px; height: 44px; padding: 0 var(--space-5); font-size: var(--text-base); font-weight: 600; }
 
 .ks-btn-primary {
   background: var(--bg-brand);
   color: var(--fg-on-brand);
+  font-weight: 600;
 }
-.ks-btn-primary:hover { background: var(--bg-brand-hover); }
-.ks-btn-primary:active { background: var(--accent-700); }
+.ks-btn-primary:hover { background: var(--bg-brand); color: var(--fg-on-brand); filter: brightness(1.07); }
 
 .ks-btn-secondary {
   background: var(--bg-surface);
   color: var(--fg-1);
-  border-color: var(--border-default);
+  box-shadow: 0 1px 2px rgba(26, 22, 20, 0.05), 0 0 0 1px var(--border-default);
 }
-.ks-btn-secondary:hover { background: var(--bg-hover); border-color: var(--border-strong); }
-.ks-btn-secondary:active { background: var(--bg-active); }
+.ks-btn-secondary:hover { background: var(--bg-surface); color: var(--fg-1); box-shadow: 0 1px 2px rgba(26, 22, 20, 0.05), 0 0 0 1px var(--border-strong); }
+.ks-btn-secondary:active { background: var(--bg-sunken); }
 
 .ks-btn-ghost {
   background: var(--bg-muted);
@@ -104,7 +124,7 @@
 /* Card */
 .ks-card {
   background: var(--bg-surface);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   padding: var(--space-6);
 }
@@ -114,24 +134,21 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 2px var(--space-2);
-  height: 20px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  padding: 0 var(--space-2);
+  height: 22px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
   border-radius: var(--radius-pill);
   background: var(--bg-sunken);
-  color: var(--fg-2);
-  border: 1px solid var(--border-subtle);
+  color: var(--fg-3);
   white-space: nowrap;
 }
-.ks-badge-paid    { background: var(--green-50); color: var(--fg-success); border-color: rgba(107,142,61,0.22); }
-.ks-badge-overdue { background: var(--red-50);   color: var(--fg-danger);  border-color: rgba(198,47,47,0.22); }
-.ks-badge-pending { background: var(--amber-50); color: var(--fg-warning); border-color: rgba(201,122,60,0.22); }
-.ks-badge-progress{ background: var(--blue-50);  color: var(--fg-info);    border-color: rgba(62,122,120,0.22); }
-.ks-badge-brand   { background: var(--bg-brand-subtle); color: var(--fg-brand); border-color: rgba(var(--accent-rgb),0.22); }
+.ks-badge-paid    { background: var(--bg-success-subtle); color: var(--fg-success); }
+.ks-badge-overdue { background: var(--bg-danger-subtle);  color: var(--fg-danger); }
+.ks-badge-pending { background: var(--bg-warning-subtle); color: var(--fg-warning); }
+.ks-badge-progress{ background: var(--bg-info-subtle);    color: var(--fg-info); }
+.ks-badge-brand   { background: var(--bg-brand-subtle);   color: var(--fg-brand); }
 
 /* Keyboard */
 kbd, .ks-kbd {
@@ -142,7 +159,7 @@ kbd, .ks-kbd {
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-bottom-width: 2px;
-  border-radius: var(--radius-sm);
+  border-radius: 5px;
 }
 
 /* Divider */

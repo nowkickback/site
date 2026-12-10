@@ -1,4 +1,6 @@
-<div class="shot pf-home reveal" role="img" aria-label="Kickback platform Home: one row each for Costing, Follow-Up and Warehouse, with shared CRM accounts, vendors, recordings, payroll, members and audit log in the sidebar">
+{#- Platform Home, redrawn from the dashboard: the platform sidebar beside one
+    row per product. Sample data only. -#}
+<div class="shot pf-shot reveal" role="img" aria-label="Kickback platform Home: one row each for Costing, Follow-Up and Warehouse, with shared CRM accounts, vendors, recordings, payroll, members and audit log in the sidebar">
   <div class="shot-frame" aria-hidden="true">
     <div class="shot-topbar">
       <div class="shot-traffic">
@@ -9,45 +11,52 @@
       <div class="shot-url">platform.nowkickback.com</div>
       <div></div>
     </div>
-    <div class="shot-body">
-      <div class="shot-sidebar">
-        <div class="pf-brand"><span class="pf-brand-tile">kb</span>Kickback <em>Platform</em></div>
-        <div class="shot-side-item"><i class="ph ph-bell"></i>Notifications<span class="pf-count">4</span></div>
-        <div class="shot-side-item shot-side-active"><i class="ph ph-house"></i>Home</div>
-        <div class="shot-side-item"><i class="ph ph-megaphone-simple"></i>What's New</div>
-        <div class="shot-side-item"><i class="ph ph-lifebuoy"></i>Help Center</div>
-        <div class="shot-side-section">Data</div>
-        <div class="shot-side-item"><i class="ph ph-database"></i>CRM Accounts<span class="pf-dots"><span class="pf-dot pf-dot-platform"></span></span></div>
-        <div class="shot-side-item"><i class="ph ph-storefront"></i>Vendors<span class="pf-dots"><span class="pf-dot pf-dot-costing"></span><span class="pf-dot pf-dot-warehouse"></span></span></div>
-        <div class="shot-side-item"><i class="ph ph-voicemail"></i>Recordings<span class="pf-dots"><span class="pf-dot pf-dot-follow-up"></span></span></div>
-        <div class="shot-side-item"><i class="ph ph-bank"></i>Payroll<span class="pf-dots"><span class="pf-dot pf-dot-costing"></span></span></div>
-        <div class="shot-side-item"><i class="ph ph-users-three"></i>Laborers<span class="pf-dots"><span class="pf-dot pf-dot-costing"></span></span></div>
-        <div class="shot-side-section">Organization</div>
-        <div class="shot-side-item"><i class="ph ph-gear"></i>Settings</div>
-        <div class="shot-side-item"><i class="ph ph-users"></i>Members</div>
-        <div class="shot-side-item"><i class="ph ph-clock-counter-clockwise"></i>Audit Log</div>
-        <div class="shot-side-item"><i class="ph ph-credit-card"></i>Billing</div>
-      </div>
-      <div class="pf-home-main">
-        <h3 class="pf-page-title">Home</h3>
-        <div class="pf-card">
+    <div class="pf-app">
+      <aside class="pf-side kb-glass">
+        <div class="pf-switcher">
+          <span class="pf-mark pf-mark-platform"><img src="/assets/icon-on-dark.svg" alt=""></span>
+          <span class="pf-who"><b>Platform</b><span>Brightline Co.</span></span>
+          <i class="ph ph-caret-up-down"></i>
+        </div>
+        <div class="pf-search"><i class="ph ph-magnifying-glass"></i><span>Search</span><span class="pf-kbd">⌘K</span></div>
+        <div class="pf-row"><i class="ph ph-bell"></i>Notifications<span class="pf-row-count is-hot">4</span></div>
+        <div class="pf-row is-current"><i class="ph-fill ph-house"></i>Home</div>
+        <div class="pf-row"><i class="ph ph-megaphone-simple"></i>What's New</div>
+        <div class="pf-row"><i class="ph ph-lifebuoy"></i>Help Center</div>
+        <div class="pf-group">Data</div>
+        <div class="pf-row"><i class="ph ph-database"></i>CRM Accounts<span class="pf-dots"><span class="pf-dot pf-mark-platform"></span></span></div>
+        <div class="pf-row"><i class="ph ph-storefront"></i>Vendors<span class="pf-dots"><span class="pf-dot pf-mark-costing"></span><span class="pf-dot pf-mark-warehouse"></span></span></div>
+        <div class="pf-row"><i class="ph ph-voicemail"></i>Recordings<span class="pf-dots"><span class="pf-dot pf-mark-follow-up"></span></span></div>
+        <div class="pf-row"><i class="ph ph-bank"></i>Payroll<span class="pf-dots"><span class="pf-dot pf-mark-costing"></span></span></div>
+        <div class="pf-row"><i class="ph ph-users-three"></i>Laborers<span class="pf-dots"><span class="pf-dot pf-mark-costing"></span></span></div>
+        <div class="pf-group">Organization</div>
+        <div class="pf-row"><i class="ph ph-gear"></i>Settings</div>
+        <div class="pf-row"><i class="ph ph-users"></i>Members</div>
+        <div class="pf-row"><i class="ph ph-clock-counter-clockwise"></i>Audit Log</div>
+        <div class="pf-row"><i class="ph ph-credit-card"></i>Billing</div>
+      </aside>
+      <div class="pf-main">
+        <div class="pf-toolbar">
+          <div class="pf-crumb kb-glass"><span class="pf-icon"><i class="ph ph-sidebar-simple"></i></span><b>Home</b></div>
+          <span class="pf-spacer"></span>
+          <div class="pf-iconbar kb-glass"><span class="pf-icon"><i class="ph ph-magnifying-glass"></i></span><span class="pf-icon"><i class="ph ph-bell"></i></span></div>
+        </div>
+        <div class="pf-head"><div class="pf-title">Home</div></div>
+        <div class="pf-card pf-apps">
           <div class="pf-app-row">
-            <span class="pf-mark pf-mark-costing"><i class="ph-fill ph-currency-dollar"></i></span>
-            <span class="pf-app-name">Costing</span>
-            <span class="pf-app-tag">Every dollar in its place.</span>
-            <span class="pf-caret"></span>
+            <span class="pf-mark pf-mark-lg pf-mark-costing"><i class="ph-fill ph-currency-dollar"></i></span>
+            <span class="pf-app-text"><span class="pf-app-name">Costing</span><span class="pf-app-tag">Every dollar in its place.</span></span>
+            <i class="ph ph-caret-right"></i>
           </div>
           <div class="pf-app-row">
-            <span class="pf-mark pf-mark-follow-up"><i class="ph ph-chats"></i></span>
-            <span class="pf-app-name">Follow-Up</span>
-            <span class="pf-app-tag">Quotes that close themselves.</span>
-            <span class="pf-caret"></span>
+            <span class="pf-mark pf-mark-lg pf-mark-follow-up"><i class="ph-fill ph-chats"></i></span>
+            <span class="pf-app-text"><span class="pf-app-name">Follow-Up</span><span class="pf-app-tag">Quotes that close themselves.</span></span>
+            <i class="ph ph-caret-right"></i>
           </div>
           <div class="pf-app-row">
-            <span class="pf-mark pf-mark-warehouse"><i class="ph ph-package"></i></span>
-            <span class="pf-app-name">Warehouse</span>
-            <span class="pf-app-tag">Every article accounted for.</span>
-            <span class="pf-caret"></span>
+            <span class="pf-mark pf-mark-lg pf-mark-warehouse"><i class="ph-fill ph-package"></i></span>
+            <span class="pf-app-text"><span class="pf-app-name">Warehouse</span><span class="pf-app-tag">Every article accounted for.</span></span>
+            <i class="ph ph-caret-right"></i>
           </div>
         </div>
       </div>

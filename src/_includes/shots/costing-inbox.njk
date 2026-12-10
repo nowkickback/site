@@ -1,5 +1,6 @@
-{#- Invoice Inbox, redrawn from costing/matching/index: app sidebar, invoice
-    queue, and the match panel at step 1 (pick a job). Sample data only. -#}
+{#- Invoice Inbox, redrawn from costing/matching/index: the Costing sidebar,
+    the invoice queue, and the match panel at step 1 (pick a job). Sample
+    data only. -#}
 {%- macro qrow(tile, tileText, num, amt, po, cust, date, tier, level, selected) -%}
 <div class="cs-qrow{% if selected %} is-selected{% endif %}">
   <span class="cs-tile cs-tile-{{ tile }}">{% if tile == 'thd' %}<img src="/assets/vendors/home-depot.svg" alt="">{% elif tile == 'lowes' %}<img src="/assets/vendors/lowes.svg" alt="">{% else %}{{ tileText }}{% endif %}</span>
@@ -11,8 +12,8 @@
   </div>
 </div>
 {%- endmacro -%}
-<div class="shot reveal cs-shot" role="img" aria-label="The Costing Invoice Inbox: a queue of supplier invoices, and for the selected invoice three suggested jobs with the reasons each one matched.">
-  <div class="shot-frame">
+<div class="shot reveal pf-shot" role="img" aria-label="The Costing Invoice Inbox: a queue of supplier invoices, and for the selected invoice three suggested jobs with the reasons each one matched.">
+  <div class="shot-frame" aria-hidden="true">
     <div class="shot-topbar">
       <div class="shot-traffic">
         <span style="background:#E56767"></span>
@@ -22,129 +23,147 @@
       <div class="shot-url">platform.nowkickback.com/costing/matching</div>
       <div></div>
     </div>
-    <div class="cs-inbox">
+    <div class="pf-app">
 
-      <div class="cs-nav">
-        <div class="cs-brand"><span class="cs-brand-mark"><i class="ph-fill ph-currency-dollar"></i></span>Kickback <em>Costing</em></div>
-        <div class="cs-nav-item"><i class="ph ph-gauge"></i>Dashboard</div>
-        <div class="cs-nav-item is-active"><i class="ph ph-tray"></i>Invoice Inbox<span class="cs-nav-count">23</span></div>
-        <div class="cs-nav-item"><i class="ph ph-hand-coins"></i>Labor</div>
-        <div class="cs-nav-label">Data Integrity</div>
-        <div class="cs-nav-item"><i class="ph ph-copy"></i>Duplicates<span class="cs-nav-count">2</span></div>
-        <div class="cs-nav-item"><i class="ph ph-receipt-x"></i>Zero Cost Items<span class="cs-nav-count">4</span></div>
-        <div class="cs-nav-item"><i class="ph ph-link-break"></i>Unlinked Items<span class="cs-nav-count">11</span></div>
-        <div class="cs-nav-label">Platform Data</div>
-        <div class="cs-nav-item"><i class="ph ph-database"></i>CRM Accounts</div>
-        <div class="cs-nav-item"><i class="ph ph-storefront"></i>Vendors</div>
-        <div class="cs-nav-item"><i class="ph ph-bank"></i>Payroll</div>
-        <div class="cs-nav-item"><i class="ph ph-users-three"></i>Laborers</div>
-      </div>
-
-      <div class="cs-queue">
-        <div class="cs-queue-head">
-          <span>Invoice Inbox</span>
-          <span class="cs-btn"><i class="ph ph-funnel"></i>Filters</span>
+      <aside class="pf-side kb-glass">
+        <div class="pf-switcher">
+          <span class="pf-mark pf-mark-costing"><i class="ph-fill ph-currency-dollar"></i></span>
+          <span class="pf-who"><b>Costing</b><span>Northside Exteriors</span></span>
+          <i class="ph ph-caret-up-down"></i>
         </div>
-        {{ qrow('sw', 'SW', '4387-2', '$612.40', '2214 WESTOVER', '', 'Oct 24', 'close_call', 2, true) }}
-        {{ qrow('thd', '', 'H0381-55210', '$1,284.55', '1046', 'Avery Thompson', 'Oct 24', 'job_set', 4, false) }}
-        {{ qrow('lowes', '', '907314', '$258.49', 'CARTER CT', '', 'Oct 23', 'close_call', 3, false) }}
-        {{ qrow('sw', 'SW', '4380-9', '$45.32', '1042', 'Maria Lopez', 'Oct 22', 'job_set', 4, false) }}
-        {{ qrow('spectrum', 'SP', 'SP-118204', '$96.12', '', '', 'Oct 22', 'no_clear_fit', 1, false) }}
-        {{ qrow('thd', '', 'H0377-41022', '$418.20', 'WALNUT', '', 'Oct 21', 'close_call', 2, false) }}
-        {{ qrow('sw', 'SW', '4371-1', '$7.87', '', '', 'Oct 21', 'none', 0, false) }}
-        {{ qrow('lowes', '', '906988', '$1,032.17', '1039', 'Glen Ortiz', 'Oct 20', 'job_set', 4, false) }}
-      </div>
+        <div class="pf-search"><i class="ph ph-magnifying-glass"></i><span>Search invoices, jobs</span><span class="pf-kbd">⌘K</span></div>
+        <div class="pf-row"><i class="ph ph-gauge"></i>Dashboard</div>
+        <div class="pf-row is-current"><i class="ph-fill ph-tray"></i>Invoice Inbox<span class="pf-row-count is-hot">23</span></div>
+        <div class="pf-row"><i class="ph ph-hand-coins"></i>Labor</div>
+        <div class="pf-group">Data integrity</div>
+        <div class="pf-row"><i class="ph ph-copy"></i>Duplicates<span class="pf-row-count">2</span></div>
+        <div class="pf-row"><i class="ph ph-receipt-x"></i>Zero Cost Items<span class="pf-row-count">4</span></div>
+        <div class="pf-row"><i class="ph ph-link-break"></i>Unlinked Items<span class="pf-row-count">11</span></div>
+        <div class="pf-group">Platform data</div>
+        <div class="pf-row"><i class="ph ph-database"></i>CRM Accounts</div>
+        <div class="pf-row"><i class="ph ph-storefront"></i>Vendors</div>
+        <div class="pf-row"><i class="ph ph-bank"></i>Payroll</div>
+        <div class="pf-row"><i class="ph ph-users-three"></i>Laborers</div>
+      </aside>
 
-      <div class="cs-panel">
-        <div class="cs-hints">
-          <span><span class="cs-key">J</span>/<span class="cs-key">&uarr;</span> prev &middot; <span class="cs-key">K</span>/<span class="cs-key">&darr;</span> next</span>
-          <span><span class="cs-key">D</span> view PDF</span>
-        </div>
-        <div class="cs-card cs-invoice-head">
-          <span class="cs-tile cs-tile-lg cs-tile-sw">SW</span>
-          <div class="cs-qbody">
-            <span class="cs-qnum">4387-2</span>
-            <span class="cs-qamt">$612.40</span>
-            <span class="cs-qsub"><span class="cs-po">2214 WESTOVER</span></span>
-            <span class="cs-qdate">Oct 24 <span class="cs-bars" data-tier="close_call" data-level="2"><i></i><i></i><i></i><i></i></span></span>
-          </div>
+      <div class="pf-main">
+        <div class="pf-toolbar">
+          <div class="pf-crumb kb-glass"><span class="pf-icon"><i class="ph ph-sidebar-simple"></i></span><span class="pf-crumb-app">Costing</span><i class="ph ph-caret-right"></i><b>Invoice Inbox</b></div>
+          <span class="pf-spacer"></span>
+          <div class="pf-iconbar kb-glass"><span class="pf-icon"><i class="ph ph-funnel-simple"></i></span><span class="pf-icon"><i class="ph ph-upload-simple"></i></span></div>
         </div>
 
-        <div class="cs-panel-row">
-          <span>Matching Suggestions</span>
-          <span class="cs-hints"><span><span class="cs-key">Enter</span> confirm</span></span>
-        </div>
-
-        <div class="cs-cards">
-          <div class="cs-card cs-suggest is-selected">
-            <span class="cs-key">1</span>
-            <div class="cs-suggest-body">
-              <div class="cs-suggest-name">Dana Whitfield <span class="cs-suggested"><i class="ph ph-magic-wand"></i>Suggested</span></div>
-              <div class="cs-suggest-meta">
-                <span><i class="ph ph-map-pin"></i>2214 Westover Hills Blvd, Richmond, VA, 23225</span>
-                <span class="cs-sep">&middot;</span>
-                <span><i class="ph ph-calendar"></i>2026-10-20 - 2026-10-27</span>
-              </div>
-              <div class="cs-chips">
-                <span class="cs-chip cs-chip-success"><i class="ph ph-check"></i>Job Address Match</span>
-                <span class="cs-chip cs-chip-muted"><i class="ph ph-tilde"></i>Within Job Dates</span>
-              </div>
+        <div class="cs-inbox">
+          <div class="cs-queue">
+            <div class="cs-queue-head">
+              <span class="cs-queue-title">Invoice Inbox</span>
+              <span class="cs-nav-count">23</span>
+              <span class="cs-btn"><i class="ph ph-funnel"></i>Filters</span>
             </div>
-            <span class="cs-jobno">1187</span>
-            <span class="cs-btn">Match &rarr;</span>
+            <div class="cs-card cs-qlist">
+              {{ qrow('sw', 'SW', '4387-2', '$612.40', '2214 WESTOVER', '', 'Oct 24', 'close_call', 2, true) }}
+              {{ qrow('thd', '', 'H0381-55210', '$1,284.55', '1046', 'Avery Thompson', 'Oct 24', 'job_set', 4, false) }}
+              {{ qrow('lowes', '', '907314', '$258.49', 'CARTER CT', '', 'Oct 23', 'close_call', 3, false) }}
+              {{ qrow('sw', 'SW', '4380-9', '$45.32', '1042', 'Maria Lopez', 'Oct 22', 'job_set', 4, false) }}
+              {{ qrow('spectrum', 'SP', 'SP-118204', '$96.12', '', '', 'Oct 22', 'no_clear_fit', 1, false) }}
+              {{ qrow('thd', '', 'H0377-41022', '$418.20', 'WALNUT', '', 'Oct 21', 'close_call', 2, false) }}
+              {{ qrow('sw', 'SW', '4371-1', '$7.87', '', '', 'Oct 21', 'none', 0, false) }}
+              {{ qrow('lowes', '', '906988', '$1,032.17', '1039', 'Glen Ortiz', 'Oct 20', 'job_set', 4, false) }}
+            </div>
           </div>
 
-          <div class="cs-card cs-suggest">
-            <span class="cs-key">2</span>
-            <div class="cs-suggest-body">
-              <div class="cs-suggest-name">Marcus Bell</div>
-              <div class="cs-suggest-meta">
-                <span><i class="ph ph-map-pin"></i>2214 Westover Rd, Midlothian, VA, 23113</span>
-                <span class="cs-sep">&middot;</span>
-                <span><i class="ph ph-calendar"></i>2026-10-02 - 2026-10-09</span>
-              </div>
-              <div class="cs-chips">
-                <span class="cs-chip cs-chip-success"><i class="ph ph-check"></i>Job Address Match</span>
+          <div class="cs-panel">
+            <div class="cs-hints">
+              <span><span class="cs-key">J</span>/<span class="cs-key">&uarr;</span> prev &middot; <span class="cs-key">K</span>/<span class="cs-key">&darr;</span> next</span>
+              <span><span class="cs-key">D</span> view PDF</span>
+            </div>
+            <div class="cs-card cs-invoice-head">
+              <span class="cs-tile cs-tile-lg cs-tile-sw">SW</span>
+              <div class="cs-qbody">
+                <span class="cs-qnum">4387-2</span>
+                <span class="cs-qamt">$612.40</span>
+                <span class="cs-qsub"><span class="cs-po">2214 WESTOVER</span></span>
+                <span class="cs-qdate">Oct 24 <span class="cs-bars" data-tier="close_call" data-level="2"><i></i><i></i><i></i><i></i></span></span>
               </div>
             </div>
-            <span class="cs-jobno">1179</span>
-          </div>
 
-          <div class="cs-card cs-suggest">
-            <span class="cs-key">3</span>
-            <div class="cs-suggest-body">
-              <div class="cs-suggest-name">Priya Natarajan</div>
-              <div class="cs-suggest-meta">
-                <span><i class="ph ph-map-pin"></i>418 Westview Dr, Richmond, VA, 23229</span>
-                <span class="cs-sep">&middot;</span>
-                <span><i class="ph ph-calendar"></i>2026-10-21</span>
-              </div>
-              <div class="cs-chips">
-                <span class="cs-chip cs-chip-muted"><i class="ph ph-tilde"></i>Within Job Dates</span>
-              </div>
+            <div class="cs-panel-row">
+              <span>Matching Suggestions</span>
+              <span class="cs-hints"><span><span class="cs-key">Enter</span> confirm</span></span>
             </div>
-            <span class="cs-jobno">1190</span>
-          </div>
 
-          <div class="cs-card cs-suggest cs-action">
-            <span class="cs-key">S</span>
-            <div class="cs-suggest-body">
-              <div class="cs-suggest-name"><i class="ph ph-magnifying-glass"></i>Search</div>
-              <div class="cs-action-desc">None of the suggestions right? Search by job number, customer name, or address.</div>
-            </div>
-          </div>
-          <div class="cs-card cs-suggest cs-action cs-overhead">
-            <span class="cs-key">O</span>
-            <div class="cs-suggest-body">
-              <div class="cs-suggest-name"><i class="ph ph-circle-dashed"></i>Overhead</div>
-              <div class="cs-action-desc">Not a job expense. Keep the invoice in the system, but don't match it to a job.</div>
-            </div>
-          </div>
-          <div class="cs-card cs-suggest cs-action cs-ignore">
-            <span class="cs-key">I</span>
-            <div class="cs-suggest-body">
-              <div class="cs-suggest-name"><i class="ph ph-x"></i>Ignore</div>
-              <div class="cs-action-desc">Remove this invoice from the queue without matching.</div>
+            <div class="cs-cards">
+              <div class="cs-card cs-suggest is-selected">
+                <span class="cs-key">1</span>
+                <div class="cs-suggest-body">
+                  <div class="cs-suggest-name">Dana Whitfield <span class="cs-suggested"><i class="ph ph-magic-wand"></i>Suggested</span></div>
+                  <div class="cs-suggest-meta">
+                    <span><i class="ph ph-map-pin"></i>2214 Westover Hills Blvd, Richmond, VA, 23225</span>
+                    <span class="cs-sep">&middot;</span>
+                    <span><i class="ph ph-calendar"></i>2026-10-20 - 2026-10-27</span>
+                  </div>
+                  <div class="cs-chips">
+                    <span class="cs-chip cs-chip-success"><i class="ph ph-check"></i>Job Address Match</span>
+                    <span class="cs-chip"><i class="ph ph-tilde"></i>Within Job Dates</span>
+                  </div>
+                </div>
+                <span class="cs-jobno">1187</span>
+                <span class="cs-btn">Match &rarr;</span>
+              </div>
+
+              <div class="cs-card cs-suggest">
+                <span class="cs-key">2</span>
+                <div class="cs-suggest-body">
+                  <div class="cs-suggest-name">Marcus Bell</div>
+                  <div class="cs-suggest-meta">
+                    <span><i class="ph ph-map-pin"></i>2214 Westover Rd, Midlothian, VA, 23113</span>
+                    <span class="cs-sep">&middot;</span>
+                    <span><i class="ph ph-calendar"></i>2026-10-02 - 2026-10-09</span>
+                  </div>
+                  <div class="cs-chips">
+                    <span class="cs-chip cs-chip-success"><i class="ph ph-check"></i>Job Address Match</span>
+                  </div>
+                </div>
+                <span class="cs-jobno">1179</span>
+              </div>
+
+              <div class="cs-card cs-suggest">
+                <span class="cs-key">3</span>
+                <div class="cs-suggest-body">
+                  <div class="cs-suggest-name">Priya Natarajan</div>
+                  <div class="cs-suggest-meta">
+                    <span><i class="ph ph-map-pin"></i>418 Westview Dr, Richmond, VA, 23229</span>
+                    <span class="cs-sep">&middot;</span>
+                    <span><i class="ph ph-calendar"></i>2026-10-21</span>
+                  </div>
+                  <div class="cs-chips">
+                    <span class="cs-chip"><i class="ph ph-tilde"></i>Within Job Dates</span>
+                  </div>
+                </div>
+                <span class="cs-jobno">1190</span>
+              </div>
+
+              <div class="cs-card cs-suggest cs-action">
+                <span class="cs-key">S</span>
+                <div class="cs-suggest-body">
+                  <div class="cs-suggest-name"><i class="ph ph-magnifying-glass"></i>Search</div>
+                  <div class="cs-action-desc">None of the suggestions right? Search by job number, customer name, or address.</div>
+                </div>
+              </div>
+              <div class="cs-card cs-suggest cs-action cs-overhead">
+                <span class="cs-key">O</span>
+                <div class="cs-suggest-body">
+                  <div class="cs-suggest-name"><i class="ph ph-circle-dashed"></i>Overhead</div>
+                  <div class="cs-action-desc">Not a job expense. Keep the invoice in the system, but don't match it to a job.</div>
+                </div>
+              </div>
+              <div class="cs-card cs-suggest cs-action cs-ignore">
+                <span class="cs-key">I</span>
+                <div class="cs-suggest-body">
+                  <div class="cs-suggest-name"><i class="ph ph-x"></i>Ignore</div>
+                  <div class="cs-action-desc">Remove this invoice from the queue without matching.</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

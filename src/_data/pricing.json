@@ -43,5 +43,18 @@
       "seatLabel": "Scanners",
       "seatNote": "Billed by scanner, not by person. Floor staff accounts are unlimited."
     }
-  ]
+  ],
+  "labs": {
+    "name": "Kickback Labs",
+    "tagline": "Your Vision, Our Expertise",
+    "url": "/labs/",
+    "from": 5000,
+    "summary": "Custom work by the team behind the platform: built on top of it, alongside it, or from scratch.",
+    "terms": "Priced by scope. Cost and build time grow as the work moves from the platform toward fully custom. Ongoing maintenance is quoted with the project.",
+    "milestones": [
+      { "name": "On Top of the Platform", "body": "Add-ons and workflows inside your Kickback account, using the connections you already have.", "from": 5000 },
+      { "name": "Alongside the Platform", "body": "Separate tools, dashboards or AI that work next to your Kickback account and read its data.", "from": 15000 },
+      { "name": "Fully Custom", "body": "Software built from scratch around your business. No platform needed.", "from": 25000 }
+    ]
+  }
 }

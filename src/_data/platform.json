@@ -1,6 +1,5 @@
 {
   "hero": {
-    "eyebrow": "THE KICKBACK PLATFORM",
     "headlineHtml": "Set it up once. <em>Every app</em> runs on it.",
     "lede": "Your CRM, supplier accounts, payroll, call recordings and team live in one place. Costing, Follow-Up and Warehouse all work from the same jobs and customers.",
     "metaHtml": "Runs <a href=\"/costing/\">Costing</a>, <a href=\"/follow-up/\">Follow-Up</a> and <a href=\"/warehouse/\">Warehouse</a>",
@@ -11,7 +10,6 @@
     {
       "type": "features",
       "id": "connect",
-      "eyebrow": "CONNECT ONCE",
       "title": "Connect Each Tool One Time",
       "lede": "Connections live on the platform, and every app reads the same jobs and customers. Turn on another app later and there's nothing new to connect.",
       "items": [
@@ -50,7 +48,6 @@
     {
       "type": "split",
       "id": "supplier-logins",
-      "eyebrow": "ONE LOGIN, MORE APPS",
       "title": "One Supplier Account Feeds Two Apps",
       "body": "Connect Associated Materials or Wincore once and both Costing and Warehouse use it. Costing gets the invoices. Warehouse gets the load manifests and puts each truck on the books.",
       "bullets": [
@@ -63,7 +60,6 @@
     {
       "type": "split",
       "id": "roles",
-      "eyebrow": "ROLES AND AUDIT LOG",
       "title": "Give Each Person the Apps They Use",
       "body": "Invite people by email and switch on the apps each one needs. They get a link to join, and they only see the apps you turned on.",
       "bullets": [
@@ -76,7 +72,6 @@
     {
       "type": "split",
       "id": "security",
-      "eyebrow": "SIGN-IN SECURITY",
       "title": "Passkeys and Two-Factor Codes",
       "body": "Each person picks how they sign in. A passkey uses Touch ID, Face ID or Windows Hello. An authenticator app adds a 6-digit code to every password sign-in. A linked Google, Microsoft or Apple account works too.",
       "bullets": [
@@ -89,7 +84,6 @@
     {
       "type": "split",
       "id": "notifications",
-      "eyebrow": "NOTIFICATIONS AND DIGESTS",
       "title": "Hear About What Needs You",
       "body": "Every alert lands in the notification center. Each person turns push and email on or off per alert, and each app sends its own daily digest at the hour an owner picks.",
       "bullets": [
@@ -102,7 +96,6 @@
     {
       "type": "split",
       "id": "mobile",
-      "eyebrow": "MOBILE",
       "title": "Kickback on Your iPhone",
       "body": "Kickback Platform is on the App Store. Switch between your apps, tap a push to land on the right screen, and work the Follow-Up outbox from your phone.",
       "bullets": [
@@ -115,7 +108,6 @@
   ],
   "cta": {
     "id": "demo",
-    "kicker": "ONE PLATFORM",
     "title": "Put Your Whole Team on One Login",
     "body": "If it's a fit, Kickback sets up your account and sends you the invite."
   }

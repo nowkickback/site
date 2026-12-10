@@ -1,9 +1,9 @@
 {% set demoUrl = site.demoUrl %}
-<footer class="kb-footer" style="padding:var(--space-14) 0 var(--space-10);border-top:1px solid var(--border-subtle);background:var(--bg-surface)">
-<div class="kb-container" style="display:flex;flex-wrap:wrap;gap:var(--space-8);justify-content:space-between;align-items:flex-start">
-<div style="display:flex;flex-direction:column;gap:var(--space-3);max-width:280px">
-<img data-logo="1" src="/assets/wordmark-on-light.svg" alt="Kickback" style="height:28px;align-self:flex-start">
-<p style="font-size:13.5px;color:var(--fg-2);margin:0;line-height:1.55">AI for the back office of home-services businesses. Founded by owners, in Richmond, VA.</p>
+<footer class="kb-footer">
+<div class="kb-container kb-footer-top">
+<div class="kb-footer-brand">
+<img data-logo="1" src="/assets/wordmark-on-light.svg" alt="Kickback" class="kb-footer-logo">
+<p>The back-office platform for home-services businesses, and the team that builds on it. Founded by owners in Richmond, VA.</p>
 {% if site.socialLinks and site.socialLinks.length %}
 <div class="kb-socials" role="navigation" aria-label="Social links">
 {% for link in site.socialLinks %}
@@ -12,16 +12,21 @@
 </div>
 {% endif %}
 </div>
-<div style="display:flex;gap:var(--space-14);flex-wrap:wrap">
-<div style="display:flex;flex-direction:column;gap:var(--space-2)">
-<span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3)">Platform</span>
-<a class="kb-footer-link" href="/platform/">Platform</a>
+<div class="kb-footer-cols">
+<div class="kb-footer-col">
+<h2 class="kb-footer-label">Platform</h2>
+<a class="kb-footer-link" href="{{ site.platformOverview.url }}">Overview</a>
 {%- for app in productList %}
 <a class="kb-footer-link" href="{{ app.url }}">{{ app.name }}</a>
 {%- endfor %}
 </div>
-<div style="display:flex;flex-direction:column;gap:var(--space-2)">
-<span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-3)">Company</span>
+<div class="kb-footer-col">
+<h2 class="kb-footer-label">Custom Work</h2>
+<a class="kb-footer-link" href="{{ pricing.labs.url }}">{{ pricing.labs.name }}</a>
+<a class="kb-footer-link" href="{{ site.salesUrl }}">Talk to Us</a>
+</div>
+<div class="kb-footer-col">
+<h2 class="kb-footer-label">Company</h2>
 <a class="kb-footer-link" href="/about/">About</a>
 <a class="kb-footer-link" href="/pricing/">Pricing</a>
 <a class="kb-footer-link" href="/#faq">FAQ</a>
@@ -29,12 +34,12 @@
 </div>
 </div>
 </div>
-<div class="kb-container" style="margin-top:var(--space-8);padding-top:var(--space-5);border-top:1px solid var(--border-subtle);display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.04em;color:var(--fg-3);text-transform:uppercase">
-<span style="display:inline-flex;align-items:center;gap:var(--space-4);flex-wrap:wrap">
-<span style="display:inline-flex;align-items:center;gap:5px"><i class="ph ph-copyright" aria-hidden="true"></i> 2026 Kickback, LLC</span>
-<span style="display:inline-flex;align-items:center;gap:5px">Made with <i class="ph-fill ph-heart" style="color:var(--fg-brand)"></i> in Richmond, VA</span>
+<div class="kb-container kb-footer-bottom">
+<span class="kb-footer-meta">
+<span><i class="ph ph-copyright" aria-hidden="true"></i> 2026 Kickback, LLC</span>
+<span>Made with <i class="ph-fill ph-heart" aria-hidden="true"></i> in Richmond, VA</span>
 </span>
-<span style="display:inline-flex;align-items:center;gap:var(--space-2);flex-wrap:wrap">
+<span class="kb-footer-meta">
 <a class="kb-footer-legal" href="/terms/">Terms</a>
 <a class="kb-footer-legal" href="/privacy/">Privacy</a>
 </span>

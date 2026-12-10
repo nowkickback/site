@@ -5,7 +5,7 @@
   "tagline": "Every piece accounted for.",
   "lineup": "Shipments import before the truck arrives, receiving is a scan, and every piece already knows which job it belongs to.",
   "themeColor": "#647285",
-  "color": "var(--steel-500)",
+  "color": "var(--mark-warehouse)",
   "icon": "ph-fill ph-package",
   "url": "/warehouse/",
   "order": 3,
@@ -38,7 +38,6 @@
     {
       "type": "steps",
       "id": "how",
-      "eyebrow": "HOW WAREHOUSE WORKS",
       "title": "From Load Sheet to Install",
       "titleClass": "ks-display",
       "lede": "Connect your CRM and your suppliers once. After that, the warehouse runs on scans.",
@@ -69,7 +68,6 @@
       "items": [
         {
           "id": "manifests",
-          "eyebrow": "MANIFEST IMPORT",
           "title": "Shipments Import Themselves",
           "body": "Each supplier connection gets its own manifest email address. Your supplier sends load sheets there, or you drop the file on the Manifests page. Kickback reads the PO, bundle and serial on every line and builds the shipment before the truck shows up.",
           "bullets": [
@@ -94,7 +92,6 @@
         },
         {
           "id": "receiving",
-          "eyebrow": "RECEIVE AND PUT AWAY",
           "title": "Receive and Put Away by Scan",
           "body": "Scan each piece as it comes off the truck, or scan a bundle strap once to receive everything in it. Then scan a rack label to put a piece away, or its whole order at once. Scan or type any serial, PO or BOL into search and the record opens.",
           "bullets": [
@@ -119,7 +116,6 @@
         },
         {
           "id": "readiness",
-          "eyebrow": "JOB READINESS",
           "title": "Know What's Ready to Install",
           "body": "Each job lists its contract lines and the pieces received against each one. Once every shipping line is in, the job moves to Ready to Schedule on the Jobs list.",
           "bullets": [
@@ -144,7 +140,6 @@
         },
         {
           "id": "consumables",
-          "eyebrow": "STOCK COUNTS",
           "title": "Consumables",
           "body": "Caulk, coil, shims and screws are counted by scan, and each one has a reorder point. Kickback works out what your open jobs will use from their contract lines, so the projected count already takes out what's owed.",
           "bullets": [
@@ -172,7 +167,6 @@
     {
       "type": "automation",
       "id": "automation",
-      "eyebrow": "WHO DOES WHAT",
       "title": "Automatic vs. You Confirm",
       "lede": "Kickback keeps the counts. Anything that could put material on the wrong job waits for a person.",
       "automatic": {
@@ -202,7 +196,6 @@
     {
       "type": "other-apps",
       "id": "other-apps",
-      "eyebrow": "ONE PLATFORM",
       "title": "Works With Your Other Apps",
       "lede": "Warehouse runs on the same CRM jobs and supplier connections as the rest of Kickback.",
       "items": [
@@ -219,7 +212,6 @@
     {
       "type": "faq",
       "id": "faq",
-      "eyebrow": "FAQ",
       "title": "Questions About Warehouse",
       "items": [
         {
@@ -261,7 +253,6 @@
     {
       "type": "cta",
       "id": "demo",
-      "kicker": "WAREHOUSE",
       "title": "Have Your Next Truck Entered Before It Arrives",
       "body": "Book a demo and we'll walk through Warehouse with you. Kickback sets up your account."
     }
