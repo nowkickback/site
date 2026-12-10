@@ -750,175 +750,33 @@ a.kb-suite.is-clickable:hover {
   color: var(--fg-2);
 }
 
-/* --- Three ways in: Platform and Build stand on the platform; Labs apart --- */
-.kb-ways {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--space-4);
-  row-gap: 28px;
-}
-.kb-way {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-8) var(--space-8) var(--space-6);
-  background: var(--bg-surface);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-}
-/* Stems down to the foundation (solid) or the "apart" note (dashed). */
-.kb-way::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -28px;
-  height: 28px;
-  border-left: 2px solid var(--border-default);
-}
-.kb-way--labs::after { border-left-style: dashed; }
-.kb-way-head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-5);
-}
-.kb-way-mark {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  background: var(--app-color);
-  color: #fff;
-  font-size: 23px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.12);
-}
-.kb-way-name {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-.kb-way-sub {
-  margin: 2px 0 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: color-mix(in srgb, var(--app-color) 70%, var(--fg-1));
-}
-.kb-way-body {
-  margin: 0 0 var(--space-5);
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--fg-2);
-}
-.kb-way-points {
-  list-style: none;
-  margin: 0 0 var(--space-6);
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-.kb-way-points li {
-  display: flex;
-  gap: 10px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--fg-2);
-}
-.kb-way-points i {
-  flex: 0 0 auto;
-  font-size: 17px;
-  margin-top: 1px;
-  color: color-mix(in srgb, var(--app-color) 70%, var(--fg-1));
-}
-.kb-way-price {
-  margin: auto 0 var(--space-3);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--border-subtle);
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
-  color: var(--fg-1);
-}
-.kb-way-link {
+/* --- Arrow link: a text link whose arrow takes the container's mark colour - */
+.kb-arrow-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  align-self: flex-start;
   font-size: 14px;
   font-weight: 600;
   color: var(--fg-1);
 }
-.kb-way-link span { color: color-mix(in srgb, var(--app-color) 70%, var(--fg-1)); transition: transform 250ms var(--ease-out); }
-.kb-way-link:hover { color: var(--fg-1); }
-.kb-way-link:hover span { transform: translateX(3px); }
-.kb-ways-base,
-.kb-ways-apart {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-md);
-}
-.kb-ways-base {
-  grid-column: 1 / 3;
-  grid-row: 2;
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-sm);
-}
-.kb-ways-apart {
-  grid-column: 3;
-  grid-row: 2;
-  border: 1.5px dashed var(--border-default);
-  color: var(--fg-3);
-}
-.kb-ways-base p,
-.kb-ways-apart p {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--space-2);
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--fg-3);
-}
-.kb-ways-base strong,
-.kb-ways-apart strong { color: var(--fg-1); font-weight: 600; }
-.kb-ways-base-mark {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: var(--mark-platform);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.12);
-}
-.kb-ways-base-mark img { width: 18px; height: auto; }
-.kb-ways-apart > i { font-size: 22px; flex: 0 0 auto; }
+.kb-arrow-link span { color: color-mix(in srgb, var(--app-color, var(--fg-brand)) 70%, var(--fg-1)); transition: transform 250ms var(--ease-out); }
+.kb-arrow-link:hover { color: var(--fg-1); }
+.kb-arrow-link:hover span { transform: translateX(3px); }
 
-/* --- Pricing at a glance -------------------------------------------------- */
+/* --- Platform pricing: one card, price and actions beside the app list ---- */
 .kb-glance {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-4);
-  align-items: stretch;
-}
-.kb-glance-card {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-10);
+  max-width: 1040px;
+  margin: 0 auto;
   padding: var(--space-8);
   background: var(--bg-surface);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
 }
-.kb-glance-card h3 {
+.kb-glance h3 {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -928,7 +786,7 @@ a.kb-suite.is-clickable:hover {
   font-weight: 600;
   letter-spacing: -0.015em;
 }
-.kb-glance-card h3::before {
+.kb-glance h3::before {
   content: "";
   width: 12px;
   height: 12px;
@@ -942,36 +800,85 @@ a.kb-suite.is-clickable:hover {
 }
 .kb-glance-price span {
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: 40px;
   font-weight: 600;
   letter-spacing: -0.03em;
   color: var(--fg-1);
   font-variant-numeric: tabular-nums;
 }
 .kb-glance-note {
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-6);
   font-size: 14px;
   line-height: 1.5;
   color: var(--fg-2);
 }
-.kb-glance-card .kb-way-link { margin-top: auto; }
+.kb-glance-ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .kb-glance-apps {
   list-style: none;
-  margin: auto 0 0;
+  margin: 0;
   padding: 0;
+  align-self: center;
 }
 .kb-glance-apps li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--space-3);
-  padding: 12px 0;
-  border-top: 1px solid var(--border-subtle);
-  font-size: 14px;
+  padding: 14px 0;
+  font-size: 15px;
 }
+.kb-glance-apps li + li { border-top: 1px solid var(--border-subtle); }
 .kb-glance-app { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--fg-1); }
 .kb-glance-dot { width: 8px; height: 8px; border-radius: 3px; }
 .kb-glance-amt { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--fg-1); }
 .kb-glance-seats { grid-column: 1 / -1; padding-left: 16px; font-size: 13px; color: var(--fg-3); }
+
+/* --- Labs band: a quieter card below pricing, copy beside the scale ------- */
+.kb-labs-band {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: var(--space-10);
+  align-items: center;
+  padding: var(--space-10);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.kb-labs-band .kb-h2 { font-size: clamp(26px, 3vw, 32px); }
+.kb-labs-band-lede {
+  margin: var(--space-3) 0 var(--space-5);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+.kb-labs-band-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+  font-size: 13px;
+  color: var(--fg-3);
+}
+.kb-labs-band-name strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--fg-1);
+}
+.kb-labs-band-mark {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--app-color);
+  color: #fff;
+  font-size: 21px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+.kb-labs-band-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 
 /* --- Closing CTA band: solid dark panel, window radius -------------------- */
 .kb-cta-band {
@@ -1397,15 +1304,8 @@ a.kb-suite.is-clickable:hover {
   .kb-engine-principles { grid-template-columns: minmax(0, 1fr); }
   .kb-engine-principles > div { padding: var(--space-6); }
   .kb-engine-principles > div + div { border-top: 1px solid var(--border-subtle); }
-  /* Stack: Platform, Build, their foundation, then Labs and its note. */
-  .kb-ways { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-4); }
-  .kb-way { padding: var(--space-6); }
-  .kb-way::after { display: none; }
-  .kb-ways-base { grid-column: 1; grid-row: 3; }
-  .kb-way--labs { grid-row: 4; margin-top: var(--space-4); }
-  .kb-ways-apart { grid-column: 1; grid-row: 5; }
-  .kb-glance { grid-template-columns: minmax(0, 1fr); }
-  .kb-glance-card { padding: var(--space-6); }
+  .kb-glance { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: var(--space-6); }
+  .kb-labs-band { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding: var(--space-6); }
 }
 @media (min-width: 901px) { [data-mobile-only] { display: none !important; } }
 

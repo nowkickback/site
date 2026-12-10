@@ -52,9 +52,6 @@
 .ph-fill.ph-arrows-clockwise:before {
   content: "\e094";
 }
-.ph-fill.ph-arrows-split:before {
-  content: "\ed3c";
-}
 .ph-fill.ph-bank:before {
   content: "\e0b4";
 }
@@ -283,9 +280,6 @@
 .ph-fill.ph-phone:before {
   content: "\e3b8";
 }
-.ph-fill.ph-phone-call:before {
-  content: "\e3ba";
-}
 .ph-fill.ph-piggy-bank:before {
   content: "\ea04";
 }
@@ -298,14 +292,8 @@
 .ph-fill.ph-prohibit:before {
   content: "\e3de";
 }
-.ph-fill.ph-puzzle-piece:before {
-  content: "\e596";
-}
 .ph-fill.ph-question:before {
   content: "\e3e8";
-}
-.ph-fill.ph-receipt:before {
-  content: "\e3ec";
 }
 .ph-fill.ph-receipt-x:before {
   content: "\ed40";
@@ -337,9 +325,6 @@
 .ph-fill.ph-storefront:before {
   content: "\e470";
 }
-.ph-fill.ph-sun-horizon:before {
-  content: "\e5b6";
-}
 .ph-fill.ph-tilde:before {
   content: "\eda8";
 }
@@ -366,9 +351,6 @@
 }
 .ph-fill.ph-user:before {
   content: "\e4c2";
-}
-.ph-fill.ph-user-gear:before {
-  content: "\e4cc";
 }
 .ph-fill.ph-user-plus:before {
   content: "\e4d0";

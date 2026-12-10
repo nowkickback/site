@@ -940,85 +940,170 @@
   }
 }
 
-/* ---------- Beyond the apps: Build and Labs (/pricing) ---------- */
-.more-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+/* ---------- Kickback Labs card (/pricing) ---------- */
+.more-card {
   max-width: 1040px;
   margin: 0 auto;
-}
-.more-card {
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-8);
+  padding: var(--space-10);
   background: var(--bg-surface);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
 }
+.more-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
 .more-mark {
+  flex: 0 0 auto;
   width: 44px;
   height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: var(--space-5);
+  display: grid;
+  place-items: center;
   border-radius: 13px;
-  background: var(--mark);
+  background: var(--app-color);
   color: #fff;
   font-size: 22px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.12);
 }
 .more-name {
-  margin: 0 0 var(--space-2);
+  margin: 0;
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--fg-1);
 }
+.more-tagline {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--app-color) 70%, var(--fg-1));
+}
 .more-summary {
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-8);
+  max-width: 640px;
   font-size: 15px;
   line-height: 1.55;
   color: var(--fg-2);
 }
-.more-from {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
-  color: var(--fg-1);
-}
 .more-terms {
-  flex: 1;
-  margin: var(--space-1) 0 var(--space-6);
+  margin: var(--space-6) 0 var(--space-2);
   font-size: 13px;
   line-height: 1.5;
   color: var(--fg-3);
 }
 .more-link {
-  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
   font-size: 14px;
   font-weight: 600;
   color: var(--fg-1);
   text-decoration: none;
 }
-.more-link span {
-  color: var(--mark);
-}
-.more-link:hover {
-  text-decoration: underline;
-}
+.more-link span { color: color-mix(in srgb, var(--app-color) 70%, var(--fg-1)); }
+.more-link:hover { color: var(--fg-1); text-decoration: underline; }
 @media (max-width: 760px) {
-  .more-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .more-card { padding: var(--space-6); }
+}
+
+/* ---------- Kickback Labs sliding scale (partials/labs-scale.njk) ----------
+   Three milestones on one track; the track darkens toward fully custom. */
+.labs-scale {
+  --scale-ink: color-mix(in srgb, var(--app-color, var(--bg-brand)) 72%, var(--fg-1));
+  --scale-gap: var(--space-6);
+}
+.labs-scale-stops {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--scale-gap);
+}
+.labs-scale-stops::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  right: calc((100% - 2 * var(--scale-gap)) / 3 - 10px);
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, color-mix(in srgb, var(--scale-ink) 25%, transparent), var(--scale-ink));
+}
+.labs-scale-stop {
+  position: relative;
+  padding-top: 36px;
+}
+.labs-scale-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 4px solid color-mix(in srgb, var(--scale-ink) 45%, var(--bg-surface));
+}
+.labs-scale-stop:nth-child(2) .labs-scale-dot { border-color: color-mix(in srgb, var(--scale-ink) 75%, var(--bg-surface)); }
+.labs-scale-stop:last-child .labs-scale-dot { border-color: var(--scale-ink); background: var(--scale-ink); }
+.labs-scale-price {
+  margin: 0 0 var(--space-1);
+  font-size: 13px;
+  color: var(--fg-3);
+}
+.labs-scale-price strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-1);
+}
+.labs-scale-name {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.labs-scale-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+.labs-scale-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-3);
+}
+.labs-scale-axis span { display: inline-flex; align-items: center; gap: 6px; }
+/* Narrow: the track runs down the left edge. */
+@media (max-width: 720px) {
+  .labs-scale-stops { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .labs-scale-stops::before {
+    top: 10px;
+    bottom: 10px;
+    left: 8px;
+    right: auto;
+    width: 4px;
+    height: auto;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--scale-ink) 25%, transparent), var(--scale-ink));
   }
-  .more-card {
-    padding: var(--space-6);
-  }
+  .labs-scale-stop { padding: 0 0 0 40px; }
+  .labs-scale-dot { top: 2px; }
+  .labs-scale-axis { flex-direction: column; gap: var(--space-1); }
+  .labs-scale-axis i { display: none; }
 }
 
 /* ---------- CTA banner: a solid dark panel ---------- */

@@ -46,16 +46,7 @@ body[data-product="warehouse"] {
   --accent-700: var(--steel-700);
   --accent-rgb: 100, 114, 133;
 }
-/* Service pages: Build is ochre, Labs is dusk. */
-body[data-product="build"] {
-  --accent-50: var(--ochre-50);
-  --accent-200: var(--ochre-200);
-  --accent-300: var(--ochre-300);
-  --accent-500: var(--ochre-500);
-  --accent-600: var(--ochre-600);
-  --accent-700: var(--ochre-700);
-  --accent-rgb: 178, 120, 24;
-}
+/* Labs is dusk. */
 body[data-product="labs"] {
   --accent-50: var(--dusk-50);
   --accent-200: var(--dusk-200);

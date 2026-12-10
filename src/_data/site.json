@@ -85,11 +85,6 @@
       "menu": "platform"
     },
     {
-      "label": "Build",
-      "href": "/build/",
-      "key": "build"
-    },
-    {
       "label": "Labs",
       "href": "/labs/",
       "key": "labs"

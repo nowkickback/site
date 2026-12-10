@@ -17,7 +17,6 @@ colors:
   mark-costing: "#587A26"
   mark-follow-up: "#336077"
   mark-warehouse: "#4F5B6C"
-  mark-build: "#95620E"
   mark-labs: "#4C5382"
   dark-page: "#14110F"
   dark-surface: "#1C1815"
@@ -113,7 +112,7 @@ components:
 
 The site wears the same system as the redesigned Kickback platform (`nowkickback/platform`, `next`: `DESIGN.md`, `docs/design/kb-glass.css`, `app/components/kb`). Content is warm paper: solid white cards on a brimstone page, hairline rings, quiet type. The navigation layer floats above it on glass: the nav capsule, its menus, and the toolbars and sidebars inside product shots. A low wash of the page accent sits behind the paper for the glass to refract.
 
-Everything is framed around the platform. The homepage shows it as the foundation that Kickback Platform and Kickback Build stand on, with Kickback Labs set apart as custom work by the same team.
+Everything is framed around the platform. The homepage tells only the platform's story; Kickback Labs gets a quieter band below pricing that shows its sliding scale from work on top of the platform to fully custom.
 
 **Key characteristics:**
 - Glass only on the navigation and control layer; cards, lists, tables and page sections are solid.
@@ -130,13 +129,13 @@ Tokens live in `css/tokens.css`; dark values in `css/theme.css` under `:root[dat
 - **Page** (`--bg-page`, brimstone `#F5F3F0`; dark `#14110F`) with a fixed radial wash of `--accent-rgb` at 10% top-left and a warm ochre wash bottom-right.
 - **Surface** (`--bg-surface`): every card, the CTA's buttons, inputs.
 - **Sunken** (`--bg-sunken`): wells and tracks. **Hover** (`--bg-hover`): a 5–6% ink wash.
-- **Rules**: `--border-subtle` (hairline ring on cards, section rules) and `--border-default` (control outlines, stems in the ways diagram).
+- **Rules**: `--border-subtle` (hairline ring on cards, section rules) and `--border-default` (control outlines).
 
 ### Accent
-The page accent is Kickback mark red, so Book a Demo stays red on platform surfaces. `body[data-product]` remaps `--accent-*` and every brand-derived token: costing (moss), follow_up (tide), warehouse (steel), build (ochre), labs (dusk). Pages set it with `dataProduct` in front matter or in product data.
+The page accent is Kickback mark red, so Book a Demo stays red on platform surfaces. `body[data-product]` remaps `--accent-*` and every brand-derived token: costing (moss), follow_up (tide), warehouse (steel), labs (dusk). Pages set it with `dataProduct` in front matter or in product data.
 
 ### Marks
-Product tile colours are defined once: `--mark-platform`, `--mark-costing`, `--mark-follow-up`, `--mark-warehouse`, `--mark-build`, `--mark-labs`. A mark is the accent fill with a white glyph and `inset 0 1px 0 rgba(255,255,255,.25), inset 0 -1px 0 rgba(0,0,0,.12)`. Text that names a mark colour mixes it toward `--fg-1` (`color-mix(in srgb, var(--app-color) 70–80%, var(--fg-1))`) so it holds contrast in both themes.
+Product tile colours are defined once: `--mark-platform`, `--mark-costing`, `--mark-follow-up`, `--mark-warehouse`, `--mark-labs`. A mark is the accent fill with a white glyph and `inset 0 1px 0 rgba(255,255,255,.25), inset 0 -1px 0 rgba(0,0,0,.12)`. Text that names a mark colour mixes it toward `--fg-1` (`color-mix(in srgb, var(--app-color) 70–80%, var(--fg-1))`) so it holds contrast in both themes.
 
 ### Named Rules
 **The One Mark Rule.** Platform chrome and Book a Demo speak in Kickback red. Product and service accents appear only on their own pages and their own marks.
@@ -176,11 +175,11 @@ One concentric ladder: `--radius-sm` 12 (controls, icon tiles, menu rows), `--ra
 ## Components
 
 - **Buttons** (`.kb-btn`, `.ks-btn`): pills, 44–48px. Primary is the accent fill with an inner highlight and a soft accent drop; secondary is surface with a strong-rule ring. Focus is a 2px accent outline, offset 2px. Press scales to 0.97.
-- **Nav capsule** (`partials/nav.njk`): wordmark, a Platform disclosure menu (Overview, then each app with its mark and tagline), Build, Labs, Pricing, FAQ; Sign In and Book a Demo on the right. The current page is an accent wash pill.
-- **Cards**: solid, `--radius-md`, `--shadow-sm`. Feature and step cards carry a soft accent icon tile; suite and way cards carry a product mark.
-- **Ways diagram** (homepage `#ways`): three way cards; Platform and Build stand on a solid "Runs on the Kickback Platform" foundation via solid stems; Labs stands on a dashed "Built apart from it" note via a dashed stem.
+- **Nav capsule** (`partials/nav.njk`): wordmark, a Platform disclosure menu (Overview, then each app with its mark and tagline), Labs, Pricing, FAQ; Sign In and Book a Demo on the right. The current page is an accent wash pill.
+- **Cards**: solid, `--radius-md`, `--shadow-sm`. Feature and step cards carry a soft accent icon tile; suite cards carry a product mark.
 - **Engine card** (homepage `#platform`): one card, figures across the top, principles below, separated by hairlines.
-- **Price band** (`sections/price-band.njk`) and **pricing line**: one card with the starting price in the accent.
+- **Platform pricing card** (homepage `#pricing`): price and actions beside the app list. **Pricing line**: one card with the price in the accent.
+- **Labs sliding scale** (`partials/labs-scale.njk`): three milestones on one track that darkens toward fully custom, a dot per milestone filling in as it goes, prices in Space Grotesk, and an axis line (less cost, faster → more cost, longer). It runs down the left edge below 720px. The colour follows `--app-color`, else the page accent.
 - **Case studies** (`sections/case-studies.njk`): anonymized project cards with accent tag pills.
 - **CTA band**: a solid dark panel at window radius with an accent wash in one corner.
 - **Product shots** (`src/_includes/shots/`, `css/shots/`): screenshots of the redesigned platform — glass sidebar and toolbar, solid cards, pill badges — at window radius.
@@ -189,7 +188,7 @@ One concentric ladder: `--radius-sm` 12 (controls, icon tiles, menu rows), `--ra
 
 ### Do
 - Consume tokens from `css/tokens.css`; set accents through `body[data-product]`.
-- Keep Book a Demo the primary on platform surfaces and Talk to Us on Build and Labs.
+- Keep Book a Demo the primary on platform surfaces and Talk to Us on Labs.
 - Check every page at 390px and 1280px, in light and dark.
 
 ### Don't

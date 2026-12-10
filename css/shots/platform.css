@@ -3,7 +3,7 @@
    Shell: every product shot draws the platform shell the way the app does.
    A paper page with a low wash of the product accent, a floating glass
    sidebar, a glass toolbar, segmented controls with a lens thumb, app marks,
-   badges and buttons. Costing, Follow-Up, Warehouse, Build and Labs shots use
+   badges and buttons. Costing, Follow-Up, Warehouse and Labs shots use
    these pf-* classes for their chrome and their own prefix for their content.
    Glass (.kb-glass, components.css) is only the control layer; cards, tables
    and lists stay solid.
@@ -344,7 +344,6 @@
 .pf-mark-costing { --pf-tile: var(--mark-costing); }
 .pf-mark-follow-up { --pf-tile: var(--mark-follow-up); }
 .pf-mark-warehouse { --pf-tile: var(--mark-warehouse); }
-.pf-mark-build { --pf-tile: var(--mark-build); }
 .pf-mark-labs { --pf-tile: var(--mark-labs); }
 
 /* Content: solid cards on the paper. */

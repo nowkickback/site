@@ -150,20 +150,18 @@
     <div class="section-head reveal-group">
       <h2 class="ks-h1 reveal">Need More Than the Apps?</h2>
     </div>
-    <div class="more-grid reveal-group">
-      {% for offer in [
-        { data: pricing.build, mark: "var(--mark-build)", icon: "ph-fill ph-puzzle-piece" },
-        { data: pricing.labs, mark: "var(--mark-labs)", icon: "ph-fill ph-flask" }
-      ] %}
-      <div class="more-card reveal" style="--mark: {{ offer.mark }}">
-        <span class="more-mark" aria-hidden="true"><i class="{{ offer.icon }}"></i></span>
-        <h3 class="more-name">{{ offer.data.name }}</h3>
-        <p class="more-summary">{{ offer.data.summary }}</p>
-        <p class="more-from">Starts at {{ offer.data.from | usd }}</p>
-        <p class="more-terms">{{ offer.data.terms }}</p>
-        <a class="more-link" href="{{ offer.data.url }}">About {{ offer.data.name }} <span aria-hidden="true">&rarr;</span></a>
+    <div class="more-card reveal" style="--app-color: var(--mark-labs)">
+      <div class="more-head">
+        <span class="more-mark" aria-hidden="true"><i class="ph-fill ph-flask"></i></span>
+        <div>
+          <h3 class="more-name">{{ pricing.labs.name }}</h3>
+          <p class="more-tagline">{{ pricing.labs.tagline }}</p>
+        </div>
       </div>
-      {% endfor %}
+      <p class="more-summary">{{ pricing.labs.summary }}</p>
+      {% include "partials/labs-scale.njk" %}
+      <p class="more-terms">{{ pricing.labs.terms }}</p>
+      <a class="more-link" href="{{ pricing.labs.url }}">About {{ pricing.labs.name }} <span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>

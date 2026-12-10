@@ -1,0 +1,16 @@
+{#- Kickback Labs sliding scale: one team, three milestones from work on top of
+    the platform to fully custom software. Amounts come from pricing.labs.milestones.
+    Colour follows --app-color (set by the container), else the page accent. -#}
+<div class="labs-scale">
+  <ol class="labs-scale-stops" role="list">
+    {%- for m in pricing.labs.milestones %}
+    <li class="labs-scale-stop">
+      <span class="labs-scale-dot" aria-hidden="true"></span>
+      <p class="labs-scale-price">From <strong>{{ m.from | usd }}</strong></p>
+      <h3 class="labs-scale-name">{{ m.name }}</h3>
+      <p class="labs-scale-body">{{ m.body }}</p>
+    </li>
+    {%- endfor %}
+  </ol>
+  <p class="labs-scale-axis"><span><i class="ph ph-arrow-left" aria-hidden="true"></i>Less cost, faster to build</span><span>More cost, longer build<i class="ph ph-arrow-right" aria-hidden="true"></i></span></p>
+</div>

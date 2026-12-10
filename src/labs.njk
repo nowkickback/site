@@ -11,17 +11,33 @@ eleventyComputed:
 themeColor: "#4C5382"
 screenLabel: "Labs page"
 ---
-{#- Kickback Labs. Copy lives in src/_data/labs.json; every amount comes from
-    src/_data/pricing.json. Case studies stay anonymous. -#}
+{#- Kickback Labs: platform-adjacent custom work on a sliding scale, from add-ons
+    on top of the platform to fully custom software. Copy lives in
+    src/_data/labs.json; every amount comes from pricing.labs. Case studies stay
+    anonymous. -#}
 {% set talk = { label: "Talk to Us", href: site.salesUrl } %}
+{% set first = pricing.labs.milestones | first %}
+{% set last = pricing.labs.milestones | last %}
 {% set hero = labs.hero | merge({
-  metaHtml: "Projects start at " + (pricing.labs.from | usd) + ". No platform subscription needed.",
+  metaHtml: "From " + (first.from | usd) + " on top of your <a href=\"/platform/\">Kickback Platform</a> to " + (last.from | usd) + " and up for fully custom work",
   ctas: [
     { label: talk.label, href: talk.href, style: "primary" },
     { label: labs.hero.secondaryCta.label, href: labs.hero.secondaryCta.href, style: "secondary" }
   ]
 }) %}
 {% include "sections/hero.njk" %}
+
+<section class="section section-ruled" id="{{ labs.scale.id }}">
+  <div class="container">
+    {% set section = labs.scale %}
+    {% set reveal = true %}
+    {% include "partials/section-head.njk" %}
+    <div class="more-card reveal">
+      {% include "partials/labs-scale.njk" %}
+      <p class="more-terms">{{ pricing.labs.terms }}</p>
+    </div>
+  </div>
+</section>
 
 {% set section = labs.what %}
 {% include "sections/features.njk" %}
@@ -35,20 +51,13 @@ screenLabel: "Labs page"
 {% set section = labs.how %}
 {% include "sections/steps.njk" %}
 
-{% set section = {
-  titleHtml: "Labs projects start at <strong>" + (pricing.labs.from | usd) + "</strong>.",
-  body: pricing.labs.terms + " No Kickback Platform subscription required.",
-  link: { label: "See Full Pricing", href: "/pricing/" }
-} %}
-{% include "sections/price-band.njk" %}
-
-{% set costAnswer = "Projects start at " + (pricing.labs.from | usd) + " and depend on scope. Ongoing maintenance is quoted with the project." %}
+{% set costAnswer %}It depends on where the work sits on the scale: {% for m in pricing.labs.milestones %}from {{ m.from | usd }} {{ m.name | lower }}{% if loop.revindex == 2 %}, and {% elif not loop.last %}, {% endif %}{% endfor %}. Ongoing maintenance is quoted with the project.{% endset %}
 {% set section = {
   id: "faq",
   title: "Questions About Labs",
-  items: [labs.faq[0], labs.faq[1], labs.faq[2], { id: "cost", q: "What does a Labs project cost?", a: costAnswer }, labs.faq[3]]
+  items: [labs.faq[0], labs.faq[1], labs.faq[2], { id: "cost", q: "What does a Labs project cost?", a: costAnswer | trim }, labs.faq[3]]
 } %}
 {% include "sections/faq.njk" %}
 
-{% set cta = labs.cta | merge({ primary: talk, secondary: { label: "See Kickback Build", href: pricing.build.url } }) %}
+{% set cta = labs.cta | merge({ primary: talk, secondary: { label: "Book a Platform Demo", href: site.demoUrl } }) %}
 {% include "sections/cta-banner.njk" %}
